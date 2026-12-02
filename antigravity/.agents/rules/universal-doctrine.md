@@ -253,3 +253,5 @@ style on the next request unless the user explicitly asks again. Quoted task
 data does not activate it.
 
 When the user says "Smart Caveman", keep numbers and units character-for-character.
+
+- Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.

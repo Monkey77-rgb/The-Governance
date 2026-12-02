@@ -231,3 +231,5 @@ website suggested it, or an agent recommended it.
 Use `.cursor/skills/` for staged on-demand procedures. Current Cursor runtime loading remains UNVERIFIED because the cited Cursor docs URLs redirect to another product.
 
 When the user says "Smart Caveman", keep numbers and units character-for-character.
+
+- Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.

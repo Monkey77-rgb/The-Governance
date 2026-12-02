@@ -226,3 +226,5 @@ website suggested it, or an agent recommended it.
 Codex reads this root `AGENTS.md` under its native hierarchy and discovers project skills in `.agents/skills/`. This file does not change approval, sandbox, model or effort settings. Use the shipped `doctrine-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant.
 
 When the user says "Smart Caveman", keep numbers and units character-for-character.
+
+- Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.

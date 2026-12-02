@@ -37,3 +37,6 @@
 | User says “Smart Caveman” | `smart-caveman` |
 
 When the user says "Smart Caveman", keep numbers and units character-for-character.
+
+- Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.
+- When every remaining step waits on other agents or the owner, or the lead role is handed over, say so once and ask the owner to run `/goal clear` (or pause). Do not keep replying to repeated goal checks with no new evidence.
