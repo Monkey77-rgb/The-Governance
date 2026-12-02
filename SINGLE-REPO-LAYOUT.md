@@ -1,0 +1,12 @@
+# Single-repo layout and collision resolution
+
+The five top-level model directories in this stage are **alternative install profiles**, not folders to concatenate. Do not merge them by copying every file into one root: Codex and Antigravity collide at `.agents/skills/smart-caveman` and `.agents/skills/copy-ready-prompt-cards`; Copilot reads `.agents/skills`, `.claude/skills`, and root `AGENTS.md` in addition to `.github/skills` and `.github/copilot-instructions.md`. Cursor's claimed native layout remains UNVERIFIED because its documentation URLs redirect to another product.
+
+For one repository intended for all five, construct a **single merged profile** before installation:
+
+1. Put the exact R14 kernel once in each tool's native always-loaded instruction entry. Use a kernel-only root `AGENTS.md` so Copilot does not inherit Codex-only instructions. Keep tool-specific additions in their dedicated entry files or skills. The embedded kernel bytes must match across all five.
+2. Put one tool-neutral `smart-caveman/SKILL.md` and one tool-neutral `copy-ready-prompt-cards/SKILL.md` at each shared discovery path: `.agents/skills/`, `.claude/skills/`, and `.github/skills/`. Make same-named files byte-identical across those three paths. The UCPF adapter note must state the owner-observed claude.ai, ChatGPT and Claude Mobile facts, the unverified Desktop Artifact, Copilot, Antigravity and Cursor surfaces, and the terminal fallback. Do not select any per-model UCPF note as the shared note.
+3. Keep distinct continuity names: `.claude/skills/session-continuity`, `.agents/skills/doctrine-continuity`, `.agents/skills/universal-doctrine-antigravity-continuity`, and `.github/skills/doctrine-continuity`. Copilot may discover all of them; route to its named skill explicitly and do not assume a duplicate name selects a particular copy.
+4. Keep `.claude/rules/` for Claude Code, `.agents/rules/` and `.agents/doctrine/universal/KERNEL.md` for Antigravity, `.github/copilot-instructions.md` for Copilot, and `.cursor/rules/` only after Cursor native loading has been verified. Review the merged root `CLAUDE.md` and `AGENTS.md` for cumulative instruction conflicts.
+
+This stage does not ship or validate the merged profile. The recipe prevents overwrites and duplicate same-named skill definitions by requiring one canonical, byte-identical shared skill per path and a fresh check before any future install. The five individual profiles are the checked deliverable here.
