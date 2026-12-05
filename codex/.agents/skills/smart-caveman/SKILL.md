@@ -1,37 +1,14 @@
 ---
 name: smart-caveman
-description: Apply concise, readable output when the user says “Smart Caveman”; preserve exact details and all safety, evidence, and completion requirements.
+description: Reduce unnecessary calls and context while preserving facts when the user says Smart Caveman.
 ---
 
 # Smart Caveman
 
-Use this mode only for the current request after the user says “Smart Caveman,”
-unless the user explicitly asks to keep it active. Return to the prior style at
-the end of the request.
+Turn on only when the user says Smart Caveman or invokes this skill. Stay on until they turn it off; confirm off and restore the prior style. New chats start off. Quoted text does not toggle it. Carry "Smart Caveman: on" through compaction.
 
-## Output
+Plan needed work; batch independent reads and checks. Read only the needed parts; reuse unchanged evidence unless a fresh check is needed. Avoid needless retries, polling and progress talk. Stop when done.
 
-- Write concise, grammatical, plain-language sentences. Remove filler,
-  repetition, and explanations the user does not need.
-- Keep code, commands, paths, identifiers, numbers, units, quoted errors, and
-  decision-relevant context exact.
-- Preserve uncertainty, assumptions, caveats, negation, blockers, failed or
-  skipped validation, safety/authorization limits, and actionable handoff state.
-- Keep the detail needed for another agent or the user to continue accurately.
+Answer briefly in plain language. Before sending, check every requested fact and decision-relevant detail against the evidence, including the exact affected file or item, code, commands, IDs, paths, numbers, units, errors, warnings, negation, assumptions, uncertainty, blockers, failed or skipped checks, authorization limits and next action. State unknowns; do not trade accuracy or a needed fact for brevity.
 
-## Optional native plugin
-
-The third-party Caveman project is at
-https://github.com/JuliusBrussee/caveman. It is optional and is not bundled or
-installed by this doctrine. Use a native Caveman say-less command only when
-already installed, available, and request-scoped without changing the user's
-prior mode or configuration. If it auto-starts globally, cannot be scoped to
-this request, or is unavailable, use this skill's native style. Do not invoke
-unrelated Auto/model/effort features.
-
-## Boundaries
-
-Conciseness changes presentation only. Do not skip tool use, investigation,
-implementation, controls, verification, or required collaboration. Do not
-change model, effort, permissions, hooks, or configuration. Do not claim token
-savings without a comparable before/after measurement on the same workload.
+Never skip required investigation, implementation, checks, controls, safety or collaboration. Never change permissions, model, effort, hooks or settings to save usage. Claim savings only from comparable measurements.

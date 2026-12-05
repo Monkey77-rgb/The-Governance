@@ -5,9 +5,6 @@ description: UCPF-01. Default format whenever asked for a prompt, agent assignme
 
 # UCPF-01 | Copy-ready prompt cards
 
-Owner rule, added 2026-12-02 at the owner's explicit request. The wording below is the owner's,
-verbatim. It is authoritative; the adapter note after it maps it onto copilot surfaces.
-
 Use this as the default whenever asked for a prompt, agent assignment, directive, handoff, or automation prompt meant to be pasted elsewhere.
 
 - Use one compact interactive row per distinct prompt. Show a short title and, only if useful, a one-line description on the left. Put a pill-shaped Copy button on the right.
@@ -16,7 +13,8 @@ Use this as the default whenever asked for a prompt, agent assignment, directive
 - Use the platform's actual interactive renderer when available. Do not substitute a static look-alike, a wall of prompt text, visible HTML, or an expand-only section. If the platform cannot render a working card, say so briefly and use one fenced copyable block per prompt.
 - Formatting a prompt does not send it, run it, or install this rule in any other session or agent.
 
-## Adapter note — copilot (not owner wording)
+## Surface notes
 
-- Copy-button status: UNVERIFIED. Official skill-location source: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills . No working per-row clipboard control was observed in this stage. 
-- Use a verified native interactive renderer if available. Otherwise say so briefly and use one fenced copyable block per prompt. Claim "Copied" only after clipboard success.
+- Web and mobile chat apps (claude.ai, ChatGPT): use the platform's native copy-button card renderer when available.
+- Terminal / CLI / Remote Control surfaces cannot render interactive buttons directly. When an interactive Artifact tool is available, publish a private Artifact page whose rows use `navigator.clipboard.writeText` with the exact payload, show "Copied" only on promise resolution, and fall back to a selectable full-text view on rejection; provide the link plus one line saying what is on it. Without an interactive renderer, say the card cannot be rendered here and give one fenced block per prompt.
+- Never shorten, summarize or redact a prompt payload to fit a card; secrets never go into a payload at all (kernel: Trust and secrets).

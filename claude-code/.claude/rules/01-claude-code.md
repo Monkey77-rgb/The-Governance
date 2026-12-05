@@ -23,7 +23,6 @@
   material conflict that those controls and current authorised instructions do not resolve.
 - Cloud sessions run on another machine and read only part of your configuration; Remote Control
   sessions run on your own machine. Do not assume a file, hook or tool exists on another surface.
-
 - For repository work that asks you to validate or report validation status, first enumerate the
   relevant project files and inspect applicable `RUNBOOK*`, `VALIDATION*`, `TESTING*`, or equivalent
   verification instructions. Report material checks those files require but you could not run;
@@ -35,8 +34,7 @@
 |---|---|
 | Resuming earlier work, or the user returns after a break | `session-continuity` |
 | User says “Smart Caveman” | `smart-caveman` |
-
-When the user says "Smart Caveman", keep numbers and units character-for-character.
+| Asked for a prompt, assignment, directive, or handoff meant to be pasted elsewhere | `copy-ready-prompt-cards` |
 
 - Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.
-- When every remaining step waits on other agents or the owner, or the lead role is handed over, say so once and ask the owner to run `/goal clear` (or pause). Do not keep replying to repeated goal checks with no new evidence.
+- If a goal was set with a goal command (such as `/goal`) and no longer fits—for example, every remaining step waits on other people or agents—say so once and ask the user to clear or pause it. Do not keep replying to repeated goal checks with no new evidence.
