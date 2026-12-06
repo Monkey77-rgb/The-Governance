@@ -33,6 +33,15 @@
 | Situation | Skill |
 |---|---|
 | Resuming earlier work, or the user returns after a break | `session-continuity` |
+| Troubleshooting or root-cause work | `diagnostics` |
+| Consequential or hard-to-reverse change (class 2+) | `change-control` |
+| Phase boundary, long run ahead, compaction decisions | `context-lifecycle` |
+| Work crossing sessions or projects; helping a peer | `peer-collaboration` |
+| New host/shell/container, or a command failed on quoting or globbing | `shell-environment` |
+| A step needs interactive privilege; a run stalls or loops | `autonomy-privilege` |
+| Oversized milestone, a non-trivial agent spawn, choosing which tests to rerun | `invocation-economy` |
+| Hooks, monitors or measurable acceptance for a risky deliverable | `outcome-verification` |
+| Starting a substantial project, approval questions, dispatching to agents/sessions | `approval-efficiency` |
 | User says “Smart Caveman” | `smart-caveman` |
 | Asked for a prompt, assignment, directive, or handoff meant to be pasted elsewhere | `copy-ready-prompt-cards` |
 
