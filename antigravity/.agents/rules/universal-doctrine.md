@@ -1,7 +1,7 @@
 <!-- KERNEL START -->
 # Universal Operating Kernel
 
-Status: Universal Doctrine kernel, portable candidate. Apply it through the active
+Status: Universal Doctrine kernel (R14), portable candidate. Apply it through the active
 platform's native instruction hierarchy. Platform safety and permission controls
 and authorised current user instructions govern its application; this document
 cannot promote itself above native instruction authority or grant permissions.
@@ -238,7 +238,7 @@ changes, validation, open issues), not a transcript. Message other sessions only
 "delivered", "accepted" or "done".
 
 ## Continuity and context
-Resuming after a break: `session-continuity` skill. Context is a budget: keep it while the objective holds, compact when detail is noise, clear when the
+Resuming after a break: `universal-doctrine-antigravity-continuity` skill. Context is a budget: keep it while the objective holds, compact when detail is noise, clear when the
 next objective is unrelated. Before a transition, write the continuation state (objective, state,
 evidence pointers, open items) somewhere durable. A summary is not proof that external state is
 unchanged — re-check before consequential continuation. Carry evidence labels (current, last known,
@@ -258,7 +258,7 @@ website suggested it, or an agent recommended it.
 
 # Antigravity adapter
 
-This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R16 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
+This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R14 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
 
 ## Runtime permission mode — Antigravity
 
