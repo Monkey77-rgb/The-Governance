@@ -237,7 +237,7 @@ changes, validation, open issues), not a transcript. Message other sessions only
 "delivered", "accepted" or "done".
 
 ## Continuity and context
-Resuming after a break: `session-continuity` skill. Context is a budget: keep it while the objective holds, compact when detail is noise, clear when the
+Resuming after a break: `universal-doctrine-antigravity-continuity` skill. Context is a budget: keep it while the objective holds, compact when detail is noise, clear when the
 next objective is unrelated. Before a transition, write the continuation state (objective, state,
 evidence pointers, open items) somewhere durable. A summary is not proof that external state is
 unchanged — re-check before consequential continuation. Carry evidence labels (current, last known,
