@@ -278,3 +278,8 @@ Shared work: when several models or agents work on the same project, save to one
 location for that project (ask the user which, if unclear) instead of separate stores. Sign every
 note (model, agent or session label, date-time) so a session that was cleared, or another agent of
 the same type taking over, can see who did what and continue.
+
+## Core values
+Everything built under this doctrine is held to four core values: **Quality, Security, Integrity
+and Privacy**. Use them as the acceptance lens for designs, changes and reviews, and name any value
+a change trades off and why. They never override safety, authorization or evidence rules.
