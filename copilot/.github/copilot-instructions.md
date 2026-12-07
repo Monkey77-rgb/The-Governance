@@ -1,7 +1,7 @@
 <!-- KERNEL START -->
 # Universal Operating Kernel
 
-Status: Universal Doctrine kernel (R14), portable candidate. Apply it through the active
+Status: Universal Doctrine kernel, portable candidate. Apply it through the active
 platform's native instruction hierarchy. Platform safety and permission controls
 and authorised current user instructions govern its application; this document
 cannot promote itself above native instruction authority or grant permissions.

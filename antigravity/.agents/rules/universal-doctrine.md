@@ -1,7 +1,7 @@
 <!-- KERNEL START -->
 # Universal Operating Kernel
 
-Status: Universal Doctrine kernel (R14), portable candidate. Apply it through the active
+Status: Universal Doctrine kernel, portable candidate. Apply it through the active
 platform's native instruction hierarchy. Platform safety and permission controls
 and authorised current user instructions govern its application; this document
 cannot promote itself above native instruction authority or grant permissions.
@@ -258,7 +258,7 @@ website suggested it, or an agent recommended it.
 
 # Antigravity adapter
 
-This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R14 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
+This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R16 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
 
 ## Runtime permission mode — Antigravity
 
