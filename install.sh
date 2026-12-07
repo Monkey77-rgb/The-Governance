@@ -1,21 +1,21 @@
 #!/bin/sh
-# Safe POSIX installer for Universal Doctrine R16. Never overwrites or moves user files.
+# Safe POSIX installer for Universal Doctrine R14. Never overwrites or moves user files.
 set -eu
 usage() {
-  printf 'Usage: sh install.sh check|install|remove claude-code|codex|copilot|antigravity <project-folder|--user>\n' >&2
+  printf 'Usage: sh install.sh check|install|remove claude-code|codex|copilot|antigravity|cursor <project-folder|--user>\n' >&2
   exit 2
 }
 [ "$#" -eq 3 ] || usage
 ACT=$1; TOOL=$2; RAW=$3
 case "$ACT" in check|install|remove) ;; *) usage ;; esac
-case "$TOOL" in claude-code|codex|copilot|antigravity) ;; *) usage ;; esac
+case "$TOOL" in claude-code|codex|copilot|antigravity|cursor) ;; *) usage ;; esac
 case "$0" in */*) SDIR=${0%/*} ;; *) SDIR=. ;; esac
 case "$SDIR" in -*) SDIR="./$SDIR" ;; esac
 ROOT=$(cd -- "$SDIR" && pwd -P && printf x); ROOT=${ROOT%x}; ROOT=${ROOT%?}
 MODE=project
 if [ "$RAW" = "--user" ]; then
   MODE=user
-  [ "$TOOL" = "antigravity" ] && { printf 'antigravity has no confirmed official user-wide folder; pass a project folder.\n' >&2; exit 2; }
+  [ "$TOOL" = "antigravity" ] || [ "$TOOL" = "cursor" ] && { printf '%s has no confirmed official user-wide folder; pass a project folder.\n' "$TOOL" >&2; exit 2; }
   RAW=${HOME:-}
   [ -n "$RAW" ] || { printf 'HOME is not set.\n' >&2; exit 2; }
 fi
@@ -31,6 +31,7 @@ case "$TOOL:$MODE" in
   copilot:project) PAIRS='copilot/.github/copilot-instructions.md:.github/copilot-instructions.md copilot/.github/instructions/doctrine-procedures.instructions.md:.github/instructions/doctrine-procedures.instructions.md copilot/.github/skills/doctrine-continuity/SKILL.md:.github/skills/doctrine-continuity/SKILL.md copilot/.github/skills/smart-caveman/SKILL.md:.github/skills/smart-caveman/SKILL.md copilot/.github/skills/copy-ready-prompt-cards/SKILL.md:.github/skills/copy-ready-prompt-cards/SKILL.md' ;;
   copilot:user) PAIRS='copilot/.github/skills/doctrine-continuity/SKILL.md:.copilot/skills/doctrine-continuity/SKILL.md copilot/.github/skills/smart-caveman/SKILL.md:.copilot/skills/smart-caveman/SKILL.md copilot/.github/skills/copy-ready-prompt-cards/SKILL.md:.copilot/skills/copy-ready-prompt-cards/SKILL.md' ;;
   antigravity:project) PAIRS='antigravity/.agents/doctrine/universal/KERNEL.md:.agents/doctrine/universal/KERNEL.md antigravity/.agents/rules/universal-doctrine.md:.agents/rules/universal-doctrine.md antigravity/.agents/rules/universal-doctrine-procedures.md:.agents/rules/universal-doctrine-procedures.md antigravity/.agents/skills/universal-doctrine-antigravity-continuity/SKILL.md:.agents/skills/universal-doctrine-antigravity-continuity/SKILL.md antigravity/.agents/skills/smart-caveman/SKILL.md:.agents/skills/smart-caveman/SKILL.md antigravity/.agents/skills/copy-ready-prompt-cards/SKILL.md:.agents/skills/copy-ready-prompt-cards/SKILL.md' ;;
+  cursor:project) PAIRS='cursor/.cursor/rules/universal-doctrine.mdc:.cursor/rules/universal-doctrine.mdc cursor/.cursor/skills/doctrine-continuity/SKILL.md:.cursor/skills/doctrine-continuity/SKILL.md cursor/.cursor/skills/smart-caveman/SKILL.md:.cursor/skills/smart-caveman/SKILL.md cursor/.cursor/skills/copy-ready-prompt-cards/SKILL.md:.cursor/skills/copy-ready-prompt-cards/SKILL.md' ;;
 esac
 TMP=""
 cleanup() { if [ -n "$TMP" ]; then rm -f -- "$TMP" 2>/dev/null || true; fi; }

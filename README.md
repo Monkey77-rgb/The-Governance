@@ -1,13 +1,13 @@
-# Universal Doctrine (R16) — Setup Guide
+# Universal Doctrine (R14) — Setup Guide
 
-Ready-to-copy instruction files and three shared skills for Claude Code, Codex, GitHub Copilot, Antigravity, cloud sessions, and phone/web chat:
-- **Adapter + R16 Kernel**: rules for evidence, safety, scope, and permissions.
+Ready-to-copy instruction files and shared skills for Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, cloud sessions, and phone/web chat:
+- **Adapter + R14 Kernel**: rules for evidence, safety, scope, and permissions.
 - **Continuity skill**: resume and handoff notes.
 - **Claude Code procedure skills** (Claude Code only): `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency`; loaded on demand through the routing table in `01-claude-code.md`.
 - **Smart Caveman (v3)**: starts when you say `Smart Caveman`, stays on until `Smart Caveman off`, starts off in every new chat.
 - **Copy-ready prompt cards (UCPF-01)**: default whenever you ask for a prompt, assignment, directive, or handoff to paste elsewhere.
 
-These files are instructions only; they do not change permission modes, sandboxes, models, or billing. The two status bars come with a later update.
+These files are instructions only; they do not change permission modes, sandboxes, models, or billing. An optional Claude Code status bar is in `claude-code/statusline/README.md` (not installed by default).
 
 **Installer (`install.sh`):** never creates or removes your project folder, never overwrites or moves your files, names every conflict so you can merge it yourself, safely resumes if interrupted, and on `remove` deletes only byte-identical files and then-empty package folders. Use `--user` instead of `<project>` for official user-wide home folders.
 
@@ -37,9 +37,18 @@ These files are instructions only; they do not change permission modes, sandboxe
 - Verify: start a new Antigravity session in the workspace and check that `.agents/rules/universal-doctrine.md` is loaded.
 - By hand: copy `antigravity/.agents/` into your project only if you have no files of those names.
 
-### 5. Windows
+### 5. Cursor
+- Check: `sh install.sh check cursor "/path/to/project"` (no `--user` mode)
+- Install: `sh install.sh install cursor "/path/to/project"` (uninstall: `sh install.sh remove cursor "/path/to/project"`)
+- Verify: open the project in Cursor and confirm `.cursor/rules/universal-doctrine.mdc` is loaded.
+- By hand: copy `cursor/.cursor/` into your project only if you have no files of those names.
+
+### 6. Uninstall
+Run `sh install.sh remove <tool> "/path/to/project"` (or `--user` for user-wide installs). Only files byte-identical to this repository and their then-empty package directories are removed; any file you edited is kept and reported.
+
+### 7. Windows
 Run `sh install.sh ...` in WSL or Git Bash, or copy the listed files by hand if you have none of those names. (Not run on Windows in this test environment.)
 
-### 6. Cloud sessions, Phone, and Web Chat
+### 8. Cloud sessions, Phone, and Web Chat
 - **Claude Code Web / Cloud**: commit `claude-code/CLAUDE.md`, `claude-code/.claude/rules/`, and `claude-code/.claude/skills/` to your repo root. See `claude-code/CLOUD-SETUP.md` and `claude-code/personal-setup.example.sh`.
 - **Phone / Web Chat**: upload `smart-caveman/SKILL.md` and `copy-ready-prompt-cards/SKILL.md` in custom skills (for Claude: `claude.ai/customize/skills`, **unconfirmed on opened official web pages**), or paste `00-kernel.md` into Project instructions.
