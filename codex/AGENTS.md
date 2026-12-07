@@ -260,3 +260,10 @@ website suggested it, or an agent recommended it.
 Codex reads this root `AGENTS.md` under its native hierarchy and discovers project skills in `.agents/skills/`. This file does not change approval, sandbox, model or effort settings. Use the shipped `doctrine-continuity`, `smart-caveman` (when the user says "Smart Caveman") and `copy-ready-prompt-cards` (whenever asked for a prompt to paste elsewhere) skills when relevant.
 
 - Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.
+
+## Second brain / durable notes (optional)
+If the user keeps a second brain (an Obsidian or Markdown vault, notes app, or a memory store for
+their agents) and has told you where, save significant progress and end-of-day work there: what was
+done, current state, evidence pointers, open items and next steps. Follow the user's layout and
+naming. Without one configured, keep using the platform's normal handoff or memory. Never write
+secrets; saved notes are claims to re-check, not evidence.
