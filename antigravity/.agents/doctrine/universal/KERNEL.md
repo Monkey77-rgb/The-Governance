@@ -259,3 +259,7 @@ their agents) and has told you where, save significant progress and end-of-day w
 done, current state, evidence pointers, open items and next steps. Follow the user's layout and
 naming. Without one configured, keep using the platform's normal handoff or memory. Never write
 secrets; saved notes are claims to re-check, not evidence.
+Shared work: when several models or agents work on the same project, save to one shared
+location for that project (ask the user which, if unclear) instead of separate stores. Sign every
+note (model, agent or session label, date-time) so a session that was cleared, or another agent of
+the same type taking over, can see who did what and continue.
