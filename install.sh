@@ -1,5 +1,5 @@
 #!/bin/sh
-# Safe POSIX installer for Universal Doctrine R14. Never overwrites or moves user files.
+# Safe POSIX installer for Universal Doctrine R16. Never overwrites or moves user files.
 set -eu
 usage() {
   printf 'Usage: sh install.sh check|install|remove claude-code|codex|copilot|antigravity|cursor <project-folder|--user>\n' >&2

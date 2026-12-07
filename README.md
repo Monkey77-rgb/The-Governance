@@ -1,7 +1,7 @@
-# Universal Doctrine (R14) — Setup Guide
+# Universal Doctrine (R16) — Setup Guide
 
 Ready-to-copy instruction files and shared skills for Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, cloud sessions, and phone/web chat:
-- **Adapter + R14 Kernel**: rules for evidence, safety, scope, and permissions.
+- **Adapter + R16 Kernel**: rules for evidence, safety, scope, and permissions.
 - **Continuity skill**: resume and handoff notes.
 - **Claude Code procedure skills** (Claude Code only): `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency`; loaded on demand through the routing table in `01-claude-code.md`.
 - **Smart Caveman (v3)**: starts when you say `Smart Caveman`, stays on until `Smart Caveman off`, starts off in every new chat.
