@@ -258,13 +258,11 @@ website suggested it, or an agent recommended it.
 
 # Antigravity adapter
 
-This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R15 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
+This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R16 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
 
 ## Runtime permission mode — Antigravity
 
-Distinguish Antigravity CLI from the desktop app: their controls and configuration surfaces differ. Identify the active surface, installed version, CLI mode, sandbox setting, and permission-bypass flag from current session evidence; if any relevant state cannot be established, report it as UNKNOWN. For version-sensitive effects, consult matching official documentation. Vendor-documented CLI modes include `default`, `auto`, `accept-edits`, and `plan`; sandboxing and `--dangerously-skip-permissions` are separate settings. The bypass flag auto-approves tool permission requests and does not establish that OS containment is active. A mode changes only the controls it actually changes, not task authorization or scope. Do not change modes or route a denial through another agent, session, or tool. Identify technical protections separately from instruction-level guidance.
-
-Sources: https://antigravity.google/docs/permissions/ and https://antigravity.google/docs/cli/modes/
+Identify the active surface, mode, sandbox and bypass setting from session evidence (UNKNOWN if not established). A mode never changes task authorization or scope. Procedure: `.agents/rules/universal-doctrine-procedures.md`.
 
 For any status summary, preserve full paths, hashes, identifiers, failed or skipped
 checks, and uncertainty. Do not abbreviate an exact identifier without the
