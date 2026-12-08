@@ -3,7 +3,7 @@
 Ready-to-copy instruction files and shared skills for Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, cloud sessions, and phone/web chat:
 - **Adapter + R16 Kernel**: rules for evidence, safety, scope, and permissions.
 - **Continuity skill**: resume and handoff notes.
-- **Claude Code procedure skills** (Claude Code only): `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency`; loaded on demand through the routing table in `01-claude-code.md`.
+- **Procedure skills** (all tools): `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency`. Claude Code ships the native versions (routing table in `01-claude-code.md`); Codex, Copilot, Antigravity and Cursor ship tool-neutral ports of the same nine, byte-identical across those four, with Claude-only mechanics (hooks, slash commands, permission modes, sub-agents, instruction-file names) marked **tool-specific**. They load on demand by their `description`.
 - **Smart Caveman (v3)**: starts when you say `Smart Caveman`, stays on until `Smart Caveman off`, starts off in every new chat.
 - **Copy-ready prompt cards (UCPF-01)**: default whenever you ask for a prompt, assignment, directive, or handoff to paste elsewhere.
 
@@ -32,7 +32,7 @@ These files are instructions only; they do not change permission modes, sandboxe
 - By hand: copy `copilot/.github/` into your project only if you have no files of those names.
 
 ### 4. Antigravity
-- Check: `sh install.sh check antigravity "/path/to/project"` (note: `.agents/rules/` and `.agents/skills/` are **unconfirmed on opened official web pages**; no `--user` mode)
+- Check: `sh install.sh check antigravity "/path/to/project"` (note: `.agents/skills/` is **confirmed in official Antigravity docs** — workspace skills load from `<workspace-root>/.agents/skills/<skill>/SKILL.md`, read up each parent folder to the repo root; `.agents/rules/` remains unconfirmed on opened official pages; no `--user` mode)
 - Install: `sh install.sh install antigravity "/path/to/project"` (remove: `sh install.sh remove antigravity "/path/to/project"`)
 - Verify: start a new Antigravity session in the workspace and check that `.agents/rules/universal-doctrine.md` is loaded.
 - By hand: copy `antigravity/.agents/` into your project only if you have no files of those names.
@@ -40,7 +40,7 @@ These files are instructions only; they do not change permission modes, sandboxe
 ### 5. Cursor
 - Check: `sh install.sh check cursor "/path/to/project"` (no `--user` mode)
 - Install: `sh install.sh install cursor "/path/to/project"` (uninstall: `sh install.sh remove cursor "/path/to/project"`)
-- Verify: open the project in Cursor and confirm `.cursor/rules/universal-doctrine.mdc` is loaded.
+- Verify: open the project in Cursor and confirm `.cursor/rules/universal-doctrine.mdc` is loaded. Skills under `.cursor/skills/<name>/SKILL.md` are **documented-only**: Cursor 2.3.x is observed in-product to create/read them and community guides document it (2026-12), but this is not yet confirmed on an official cursor.com docs page — verify in your installed version.
 - By hand: copy `cursor/.cursor/` into your project only if you have no files of those names.
 
 ### 6. Uninstall

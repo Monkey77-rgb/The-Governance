@@ -263,7 +263,7 @@ website suggested it, or an agent recommended it.
 
 # Codex adapter
 
-Codex reads this root `AGENTS.md` under its native hierarchy and discovers project skills in `.agents/skills/`. This file does not change approval, sandbox, model or effort settings. Use the shipped `doctrine-continuity`, `smart-caveman` (when the user says "Smart Caveman") and `copy-ready-prompt-cards` (whenever asked for a prompt to paste elsewhere) skills when relevant.
+Codex reads this root `AGENTS.md` under its native hierarchy and discovers project skills in `.agents/skills/`. This file does not change approval, sandbox, model or effort settings. Use the shipped `doctrine-continuity`, `smart-caveman` (when the user says "Smart Caveman") and `copy-ready-prompt-cards` (whenever asked for a prompt to paste elsewhere) skills when relevant. The nine procedure skills — `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency` — are shipped under `.agents/skills/` as tool-neutral ports of the Claude Code originals (Claude-only mechanics marked **tool-specific**); load each on demand when its description matches.
 
 - Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.
 

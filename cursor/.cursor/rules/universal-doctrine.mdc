@@ -268,7 +268,7 @@ website suggested it, or an agent recommended it.
 
 # Cursor adapter
 
-Use `.cursor/skills/` for staged on-demand procedures. Current Cursor runtime loading remains UNVERIFIED because the cited Cursor docs URLs redirect to another product.
+Use `.cursor/skills/` for staged on-demand procedures. The nine procedure skills — `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency` — are shipped here as tool-neutral ports of the Claude Code originals (Claude-only mechanics marked **tool-specific**), alongside `doctrine-continuity`, `smart-caveman` and `copy-ready-prompt-cards`. Cursor 2.3.x is observed in-product to create and read `.cursor/skills/<name>/SKILL.md`, and community guides document it (2026-12); this is NOT yet confirmed on an official cursor.com docs page, so treat Cursor skill auto-loading as DOCUMENTED-ONLY and verify in your installed version.
 
 When the user says "Smart Caveman", keep numbers and units character-for-character.
 

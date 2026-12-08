@@ -264,7 +264,7 @@ website suggested it, or an agent recommended it.
 
 # Antigravity adapter
 
-This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R16 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. This rule does not grant permissions or claim technical enforcement.
+This always-on rule follows Antigravity's native hierarchy. The cold source `.agents/doctrine/universal/KERNEL.md` is shipped and byte-identical to the embedded R16 kernel. Use the shipped `universal-doctrine-antigravity-continuity`, `smart-caveman` and `copy-ready-prompt-cards` skills when relevant. The nine procedure skills — `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency` — are shipped under `.agents/skills/` as tool-neutral ports of the Claude Code originals (Claude-only mechanics marked **tool-specific**); load each on demand when its description matches. Antigravity's official docs confirm it reads workspace skills from `<workspace-root>/.agents/skills/<skill>/SKILL.md`. This rule does not grant permissions or claim technical enforcement.
 
 ## Runtime permission mode — Antigravity
 

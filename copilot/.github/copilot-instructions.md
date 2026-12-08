@@ -264,7 +264,7 @@ website suggested it, or an agent recommended it.
 
 # GitHub Copilot adapter
 
-Copilot reads `.github/copilot-instructions.md` and can discover skills under `.github/skills/`, `.claude/skills/` and `.agents/skills/`. In a merged repository, use one canonical, byte-identical copy of each same-named skill at every shared discovery path; review cumulative instructions before use. The shipped continuity, Smart Caveman and UCPF-01 skills are under `.github/skills/`.
+Copilot reads `.github/copilot-instructions.md` and can discover skills under `.github/skills/`, `.claude/skills/` and `.agents/skills/`. In a merged repository, use one canonical, byte-identical copy of each same-named skill at every shared discovery path; review cumulative instructions before use. The shipped continuity, Smart Caveman and UCPF-01 skills are under `.github/skills/`. The nine procedure skills — `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency` — are also shipped under `.github/skills/` as tool-neutral ports of the Claude Code originals (Claude-only mechanics marked **tool-specific**); load each on demand when its description matches.
 
 ## Runtime permission mode — GitHub Copilot
 
