@@ -83,6 +83,19 @@ committed first points at a path the tree does not yet contain: it resolves on d
 on checkout or bisect. Before moving a referenced file, grep **both** directions — "nothing cites
 the path I'm moving" and "nothing cites this file" are different claims.
 
+## Controls that actually hold (hard-test lessons, 2026-12-07)
+
+A safety control proves nothing until an attack on it has been tried and failed. Before trusting one:
+- **Out of reach of what it controls.** State a control relies on (approval records, used-nonce lists, lockout counters, signing keys, a sandbox's `.git`) must not be writable by the agent or process it constrains. If the controlled party can edit or delete it, it is advice, not a control.
+- **Wired into the live path.** A built and reviewed control is not in force until a test shows the live caller uses it and the old path is gone or fails closed. Test the wiring, not only the component.
+- **Fail closed on missing inputs.** A missing config, dependency or peer must stop the action loudly, not fall back to a weaker mode silently. Any weaker mode needs an explicit, logged opt-in.
+- **Bounded numbers.** Limits (budget, time, attempts) must be finite, typed and capped; reject NaN, infinity, strings, booleans and values over the ceiling.
+- **Counters that cannot be reset by success.** A failure lockout that resets on each success lets an attacker keep trying between legitimate uses.
+- **Verified backups.** Record a backup's hash when it is made and verify it before restoring; a rollback that restores a corrupted backup is a second failure.
+- **Scoped checks.** A guard must inspect only the region it governs; scanning too widely makes it trip on its own output, and the resulting delays or refusals look like faults.
+- **Never type into a shared input someone may be using.** Automation that writes into a human's input line must first confirm the line is empty, more than once.
+Test each control three ways: it works, it refuses what it must, and a deliberate attempt to break it fails, each with a positive and negative control.
+
 ## After a consequential change
 
 Gather evidence that discriminates the requested outcome. Do not run every test suite reflexively.

@@ -104,6 +104,12 @@ VERIFIED / FAILED / NOT_APPLICABLE / UNVERIFIED — "fully verified" only when n
 Prefer the loud failure. When challenged, re-derive; answer "fact or guess?" with a measurement or
 an admission.
 
+**Safety controls must hold under attack.** A control is not in force until shown to be: (1) out
+of reach of what it constrains — state it relies on (approvals, nonces, counters, keys) is not
+writable by that agent or process; (2) wired into the live path, with the old path removed or
+failing closed; (3) failing closed and loud on missing config, inputs or peers, with limits finite
+and capped; (4) attack-tested — it works, refuses what it must, and a deliberate break attempt fails.
+
 **Prove the scope of a negative finding.** Before saying a task, item, device, service or resource
 does not exist, name its identity and plausible aliases, relevant hosts/accounts/repos/paths,
 and check time. Inspect the authoritative inventory and likely alternate locations. For a
