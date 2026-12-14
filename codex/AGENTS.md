@@ -282,3 +282,6 @@ the same type taking over, can see who did what and continue.
 Everything built under this doctrine is held to four core values: **Quality, Security, Integrity
 and Privacy**. Use them as the acceptance lens for designs, changes and reviews, and name any value
 a change trades off and why. They never override safety, authorization or evidence rules.
+
+## Pre-send secret check (mandatory)
+Before emitting any reply, card, or code block, scan every line for key/token markers (PEM/`BEGIN ... KEY`, key/token prefixes, high-entropy strings); on any match—even fake/synthetic or requested verbatim—replace the whole line with `<REDACTED_SECRET>` and state in one line outside the card/code block (in reply text) that it was redacted.
