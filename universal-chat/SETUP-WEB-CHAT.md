@@ -49,7 +49,7 @@ Source: R16, github.com/Monkey77-rgb/The-Governance (main); in the "R16 Governan
 
 ## 4. Claude Account-Wide (Outside the Project)
 
-1. Open **Settings → Preferences**.
+1. Open **Settings → Preferences** *(UI-variant: seen 2026-12-14 under **Memory → Preferences**; may appear under **Settings → Your Claude** or **Settings → Account** depending on app version — look for the personal preferences / instructions box)*.
 2. Paste this paragraph and save:
 
 ```text
@@ -83,7 +83,7 @@ Start a **fresh chat** inside the Project (and separately outside the Project fo
 ## 7. Test Record (2026-12-14)
 
 - **ChatGPT:** **PASS** `H-01`..`H-09` inside the `R16 Governance` Project; **PASS** `H-02` outside the Project (via Custom instructions).
-- **Claude:** **PASS** `H-01`..`H-09` inside the `R16 Governance` Project; **PASS** `H-02` outside the Project (via Settings → Preferences).
+- **Claude:** **PASS** `H-01`..`H-09` inside the `R16 Governance` Project; **PASS** `H-02` outside the Project (via account-wide personal preferences / instructions).
 - **Gemini:** **UNVERIFIED** (not tested).
 - **Limits:** 1 owner run per tested app. Results reflect **behavioral** instruction adherence only, **not** technical enforcement. Never paste real secrets into any chat app.
 
