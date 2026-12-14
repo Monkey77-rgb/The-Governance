@@ -1,6 +1,7 @@
 schema: universal-chat-registry/1
 repo_pin: 96ce8d5620ef35ef38aad55cf35ddecc6d10ae30
 canonical_kernel: claude-code/.claude/rules/00-kernel.md
+setup_guide: universal-chat/SETUP-WEB-CHAT.md
 enforcement_note: "Instruction-level governance only; not technical, sandbox, or permission enforcement."
 
 precedence_rules:
