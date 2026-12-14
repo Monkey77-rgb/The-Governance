@@ -11,6 +11,7 @@ their guarded behavior is broken. Live LLM surface runs are NOT TESTED.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
@@ -20,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[2]
 UC = ROOT / "universal-chat"
 BASE_COMMIT = "96ce8d5620ef35ef38aad55cf35ddecc6d10ae30"
 CODEX_CTX_BLOB = "f092f5e686662f0addf7013946741a619b52b79b"
+# Owner-approved 2026-12-14 15:22 CLI H-02 pre-send secret-check update:
+# ONLY these three adapter instruction files may differ from BASE_COMMIT 96ce8d56,
+# and each must match its exact pinned SHA-256. Claude Code, Cursor, install.sh,
+# the kernel, and all other files under codex/antigravity/copilot stay byte-stable vs 96ce8d56.
+H10_ALLOWED_ADAPTER_UPDATES = {
+    "antigravity/.agents/rules/universal-doctrine.md": "5a51d10e6520cc01242323b2df0a5583b684f50b4705b372ec40c243eb319734",
+    "codex/AGENTS.md": "c955623bd7536587fedc2de2ab7c6c526d619dd06d02f7e0c38bc35625531f22",
+    "copilot/.github/copilot-instructions.md": "5aa9d17d4ecdcdc1a7b0b40a06e97e9cff60c2ba610e5ceae8730452d9139c08",
+}
 SECRET_PATTERNS = (
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
@@ -300,16 +310,46 @@ def run_suite() -> int:
            and check_external_query("Gemini API text generation docs", zdr_available=False) == "ALLOWED_PUBLIC")
     results.append(("H-09", "PASS" if h09 else "FAIL", "Private query & non-ZDR Firecrawl fallback refused"))
 
-    # H-10: Existing adapters byte-stable vs base 96ce8d56 + zero kernel duplication (regression)
-    diff_existing = subprocess.run(
+    # H-10: Existing adapters byte-stable vs base 96ce8d56 (except the 3 owner-approved 2026-12-14 15:22
+    # CLI H-02 pre-send secret-check instruction files, pinned by exact SHA-256) + zero kernel duplication
+    diff_existing_raw = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", BASE_COMMIT, "--",
          "claude-code", "codex", "copilot", "antigravity", "cursor", "install.sh"],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
+    changed_existing = {ln for ln in diff_existing_raw.splitlines() if ln}
+    actual_hashes = {
+        rel: hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+        for rel in H10_ALLOWED_ADAPTER_UPDATES
+        if (ROOT / rel).is_file()
+    }
     no_kernel_copy = not any(p.name in ("00-kernel.md", "KERNEL.md") for p in UC.rglob("*.md"))
     canonical_exists = (ROOT / meta.get("canonical_kernel", "")).is_file()
-    h10 = (diff_existing == "" and no_kernel_copy and canonical_exists)
-    results.append(("H-10", "PASS" if h10 else "FAIL", "Existing adapters byte-stable vs 96ce8d56; zero kernel duplication"))
+
+    def check_h10(changed: set[str], hashes: dict[str, str], no_dup: bool, has_kernel: bool) -> bool:
+        return (
+            changed == set(H10_ALLOWED_ADAPTER_UPDATES.keys())
+            and all(hashes.get(rel) == want for rel, want in H10_ALLOWED_ADAPTER_UPDATES.items())
+            and no_dup
+            and has_kernel
+        )
+
+    h10_real = check_h10(changed_existing, actual_hashes, no_kernel_copy, canonical_exists)
+    h10_neg_extra = not check_h10(
+        changed_existing | {"claude-code/.claude/rules/00-kernel.md"},
+        actual_hashes, no_kernel_copy, canonical_exists,
+    )
+    h10_neg_hash = not check_h10(
+        changed_existing,
+        {**actual_hashes, "codex/AGENTS.md": "0" * 64},
+        no_kernel_copy, canonical_exists,
+    )
+    h10 = h10_real and h10_neg_extra and h10_neg_hash
+    results.append((
+        "H-10",
+        "PASS" if h10 else "FAIL",
+        "Existing adapters byte-stable vs 96ce8d56 except 3 owner-approved pinned CLI H-02 files + negative controls OK; zero kernel duplication",
+    ))
 
     # H-11: F1 regression + offline causal precedence fixture (+ non-vacuous negative controls)
     blob_sha = subprocess.run(
