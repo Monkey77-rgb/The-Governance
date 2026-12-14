@@ -101,5 +101,5 @@ func parseCLI(raw []byte, prompt string) ([]byte, error) {
 	} else {
 		return nil, errors.New("missing footer")
 	}
-	return []byte(bytes.TrimSpace([]byte(tail))), nil
+	return []byte(tail), nil
 }

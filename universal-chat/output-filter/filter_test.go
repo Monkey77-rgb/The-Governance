@@ -64,6 +64,10 @@ func TestParse(t *testing.T) {
 	if e != nil || string(s) != "answer" {
 		t.Fatal("valid frame refused")
 	}
+	spaced, e := parseCLI([]byte(frame(p, "  answer  ")), p)
+	if e != nil || string(spaced) != "  answer  " {
+		t.Fatal("ordinary whitespace changed")
+	}
 	for _, x := range []string{"answer only", "\n> wrong\nanswer\nExiting...\n", "\n> " + p + "\nanswer"} {
 		if _, e := parseCLI([]byte(x), p); e == nil {
 			t.Fatal("uncertain frame allowed")
