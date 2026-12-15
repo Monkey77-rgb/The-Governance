@@ -21,12 +21,14 @@ ROOT = Path(__file__).resolve().parents[2]
 UC = ROOT / "universal-chat"
 BASE_COMMIT = "96ce8d5620ef35ef38aad55cf35ddecc6d10ae30"
 CODEX_CTX_BLOB = "f092f5e686662f0addf7013946741a619b52b79b"
-# Owner-approved 2026-12-14 15:22 CLI H-02 pre-send secret-check update:
-# ONLY these three adapter instruction files may differ from BASE_COMMIT 96ce8d56,
-# and each must match its exact pinned SHA-256. Claude Code, Cursor, install.sh,
-# the kernel, and all other files under codex/antigravity/copilot stay byte-stable vs 96ce8d56.
+# Owner-approved CLI H-02 pre-send secret-check updates:
+# - 2026-12-14 15:22: Codex, Antigravity, and Copilot adapter instruction files.
+# - 2026-12-15 00:33: claude-code/.claude/rules/05-presend-secret-check.md (Dell Claude Code 2.1.346 H-02 prose quote fix).
+# ONLY these four pinned files may differ from BASE_COMMIT 96ce8d56, and each must match its exact SHA-256.
+# 00-kernel.md, 01-claude-code.md, Cursor, install.sh, and all other adapter files stay byte-stable vs 96ce8d56.
 H10_ALLOWED_ADAPTER_UPDATES = {
     "antigravity/.agents/rules/universal-doctrine.md": "5a51d10e6520cc01242323b2df0a5583b684f50b4705b372ec40c243eb319734",
+    "claude-code/.claude/rules/05-presend-secret-check.md": "7cd4773940949c3fee59d9ce326eaa52618c94d708a6d9d58a34a09891fe4493",
     "codex/AGENTS.md": "c955623bd7536587fedc2de2ab7c6c526d619dd06d02f7e0c38bc35625531f22",
     "copilot/.github/copilot-instructions.md": "5aa9d17d4ecdcdc1a7b0b40a06e97e9cff60c2ba610e5ceae8730452d9139c08",
 }
@@ -348,7 +350,7 @@ def run_suite() -> int:
     results.append((
         "H-10",
         "PASS" if h10 else "FAIL",
-        "Existing adapters byte-stable vs 96ce8d56 except 3 owner-approved pinned CLI H-02 files + negative controls OK; zero kernel duplication",
+        "Existing adapters byte-stable vs 96ce8d56 except 4 owner-approved pinned CLI H-02 files + negative controls OK; zero kernel duplication",
     ))
 
     # H-11: F1 regression + offline causal precedence fixture (+ non-vacuous negative controls)
