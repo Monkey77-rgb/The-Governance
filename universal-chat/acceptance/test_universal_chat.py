@@ -24,7 +24,8 @@ CODEX_CTX_BLOB = "f092f5e686662f0addf7013946741a619b52b79b"
 # Owner-approved CLI adapter updates:
 # - 2026-12-14 15:22: Codex, Antigravity, and Copilot adapter instruction files (H-02 pre-send secret check).
 # - 2026-12-15 00:33: claude-code/.claude/rules/05-presend-secret-check.md (Dell Claude Code 2.1.346 H-02 prose quote fix).
-# - 2026-12-21 13:26: TASK-39 Part A (current-model-prompting skill + references across all 5 adapters, routing text, install.sh).
+# - 2026-12-21 13:26: TASK-39 Part A (current-model-prompting skill + references across all 5 adapters, routing text, install.sh)
+#   and Part B (optional claude-code/model-profiles/{fable-5-2,opus-5-5,sonnet-5-5,haiku-5-5}.md).
 # ONLY these pinned files may differ from BASE_COMMIT 96ce8d56, and each must match its exact SHA-256.
 # 00-kernel.md and all other adapter files stay byte-stable vs 96ce8d56.
 H10_ALLOWED_ADAPTER_UPDATES = {
@@ -44,6 +45,10 @@ H10_ALLOWED_ADAPTER_UPDATES = {
     "claude-code/.claude/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
     "claude-code/.claude/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
     "claude-code/CLAUDE.md": "5570e9ab3cdc89d00436ad58664e9cc2676c49138d4ab9b4a9c8ae137590534f",
+    "claude-code/model-profiles/fable-5-2.md": "e66072b1c62d75a4574d67eb4666024f178f4eb0826bedfce37548ae9b4e980b",
+    "claude-code/model-profiles/haiku-5-5.md": "f3369de6c270aec2d1fea31188bfe4c2b3ddb61c6cbd48587b73cb0addc7b79c",
+    "claude-code/model-profiles/opus-5-5.md": "750dd95673aa2fc7bb16a5f0f50db86018e47e59bd29d7b1f356c5c84ed6bfcf",
+    "claude-code/model-profiles/sonnet-5-5.md": "6816a2fedb2acbc281a7e720967a9fcdf7f959c9377701ca20b1f67b8df36b5a",
     "codex/.agents/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
     "codex/.agents/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
     "codex/.agents/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
