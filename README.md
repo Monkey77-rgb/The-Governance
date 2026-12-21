@@ -6,6 +6,7 @@ Ready-to-copy instruction files and shared skills for Claude Code, Codex, GitHub
 - **Procedure skills** (all tools): `diagnostics`, `change-control`, `context-lifecycle`, `peer-collaboration`, `shell-environment`, `autonomy-privilege`, `invocation-economy`, `outcome-verification`, `approval-efficiency`. Claude Code ships the native versions (routing table in `01-claude-code.md`); Codex, Copilot, Antigravity and Cursor ship tool-neutral ports of the same nine, byte-identical across those four, with Claude-only mechanics (hooks, slash commands, permission modes, sub-agents, instruction-file names) marked **tool-specific**. They load on demand by their `description`.
 - **Smart Caveman (v3)**: starts when you say `Smart Caveman`, stays on until `Smart Caveman off`, starts off in every new chat.
 - **Copy-ready prompt cards (UCPF-01)**: default whenever you ask for a prompt, assignment, directive, or handoff to paste elsewhere.
+- **Current-model prompting (`current-model-prompting`)**: on-demand skill (all five tools) with shared prompting rules and per-vendor references (`anthropic`, `openai`, `google`, `copilot`, `cursor`) grounded in official vendor docs; never selects or changes your model or effort setting.
 
 These files are instructions only; they do not change permission modes, sandboxes, models, or billing. An optional Claude Code status bar is in `claude-code/statusline/README.md` (not installed by default).
 

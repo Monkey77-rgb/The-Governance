@@ -44,6 +44,7 @@
 | Starting a substantial project, approval questions, dispatching to agents/sessions | `approval-efficiency` |
 | User says “Smart Caveman” | `smart-caveman` |
 | Asked for a prompt, assignment, directive, or handoff meant to be pasted elsewhere | `copy-ready-prompt-cards` |
+| Writing, tuning, or migrating prompts for current Claude, OpenAI, Gemini, Copilot, or Cursor/Grok Build models | `current-model-prompting` |
 
 - Before claiming a usage figure, read a fresh capture for the current model and session and verify its provider and session ID; if absent, stale, or mismatched, say 'not measured'.
 - If a goal was set with a goal command (such as `/goal`) and no longer fits—for example, every remaining step waits on other people or agents—say so once and ask the user to clear or pause it. Do not keep replying to repeated goal checks with no new evidence.

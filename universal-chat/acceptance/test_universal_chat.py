@@ -21,16 +21,51 @@ ROOT = Path(__file__).resolve().parents[2]
 UC = ROOT / "universal-chat"
 BASE_COMMIT = "96ce8d5620ef35ef38aad55cf35ddecc6d10ae30"
 CODEX_CTX_BLOB = "f092f5e686662f0addf7013946741a619b52b79b"
-# Owner-approved CLI H-02 pre-send secret-check updates:
-# - 2026-12-14 15:22: Codex, Antigravity, and Copilot adapter instruction files.
+# Owner-approved CLI adapter updates:
+# - 2026-12-14 15:22: Codex, Antigravity, and Copilot adapter instruction files (H-02 pre-send secret check).
 # - 2026-12-15 00:33: claude-code/.claude/rules/05-presend-secret-check.md (Dell Claude Code 2.1.346 H-02 prose quote fix).
-# ONLY these four pinned files may differ from BASE_COMMIT 96ce8d56, and each must match its exact SHA-256.
-# 00-kernel.md, 01-claude-code.md, Cursor, install.sh, and all other adapter files stay byte-stable vs 96ce8d56.
+# - 2026-12-21 13:26: TASK-39 Part A (current-model-prompting skill + references across all 5 adapters, routing text, install.sh).
+# ONLY these pinned files may differ from BASE_COMMIT 96ce8d56, and each must match its exact SHA-256.
+# 00-kernel.md and all other adapter files stay byte-stable vs 96ce8d56.
 H10_ALLOWED_ADAPTER_UPDATES = {
-    "antigravity/.agents/rules/universal-doctrine.md": "5a51d10e6520cc01242323b2df0a5583b684f50b4705b372ec40c243eb319734",
+    "antigravity/.agents/rules/universal-doctrine.md": "481ee907bb875dfb54c92f409efabaa8044e88859c85765b1ed0ea51a977a635",
+    "antigravity/.agents/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
+    "antigravity/.agents/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
+    "antigravity/.agents/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
+    "antigravity/.agents/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
+    "antigravity/.agents/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
+    "antigravity/.agents/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "claude-code/.claude/rules/01-claude-code.md": "a6530a55c9df5881ea7cff60265033899626d68ce1ca3c972940a5b345c0c5c4",
     "claude-code/.claude/rules/05-presend-secret-check.md": "7cd4773940949c3fee59d9ce326eaa52618c94d708a6d9d58a34a09891fe4493",
-    "codex/AGENTS.md": "c955623bd7536587fedc2de2ab7c6c526d619dd06d02f7e0c38bc35625531f22",
-    "copilot/.github/copilot-instructions.md": "5aa9d17d4ecdcdc1a7b0b40a06e97e9cff60c2ba610e5ceae8730452d9139c08",
+    "claude-code/.claude/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
+    "claude-code/.claude/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
+    "claude-code/.claude/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
+    "claude-code/.claude/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
+    "claude-code/.claude/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
+    "claude-code/.claude/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "claude-code/CLAUDE.md": "5570e9ab3cdc89d00436ad58664e9cc2676c49138d4ab9b4a9c8ae137590534f",
+    "codex/.agents/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
+    "codex/.agents/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
+    "codex/.agents/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
+    "codex/.agents/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
+    "codex/.agents/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
+    "codex/.agents/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "codex/AGENTS.md": "fb50ab16f9e5c893edc95c9b0d533d30e95920049323ef1dfd6f0e13601afcc1",
+    "copilot/.github/copilot-instructions.md": "08397666830147d491ffe9360d262fef7633f647dd1cac8947944f0f9314596f",
+    "copilot/.github/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
+    "copilot/.github/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
+    "copilot/.github/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
+    "copilot/.github/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
+    "copilot/.github/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
+    "copilot/.github/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "cursor/.cursor/rules/universal-doctrine.mdc": "bda5e5cebe0a38e2e1745fe970fe1df9a891d68ac76f71c92a15c5c75f398153",
+    "cursor/.cursor/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
+    "cursor/.cursor/skills/current-model-prompting/references/anthropic.md": "6a37524f339635ac7a165d1e5ab0b47a7aff827bd625888cf7011d7efa54fa89",
+    "cursor/.cursor/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
+    "cursor/.cursor/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
+    "cursor/.cursor/skills/current-model-prompting/references/google.md": "a0c3619a7fb5e61eb4378300780da70102a52528fb835479036a2db18a167fdf",
+    "cursor/.cursor/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "install.sh": "e91190007bcf65ce3c9eb42c0c588462bbb57ac4e0d244ac42b630088802e66c",
 }
 SECRET_PATTERNS = (
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
