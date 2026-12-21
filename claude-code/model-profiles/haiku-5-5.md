@@ -8,7 +8,7 @@
 ## Observed behaviors & adaptations
 - **Verify code changes:** At `low`/`medium` effort, explicitly run a real test, build, type-check, or changed command before reporting done; if none can run, name the skipped check and why.
 - **Prevent early stopping:** In long agent prompts at `low` effort, keep working until all requested items are done and verified; stop and report without unasked refactors.
-- **Accurate search:** Pass today's date once at start (put new dates in the latest turn across days) and nudge search for time-sensitive facts; avoid blanket "search everything" rules (vendor claim: ~50% unnecessary searches).
+- **Accurate search:** Pass today's date once at start (put new dates in the latest turn across days) and nudge search for time-sensitive facts; avoid blanket "search everything" rules (vendor claim: searched on half of prompts that needed no search).
 - **JSON with tools:** Prefer adaptive thinking with structured JSON + tools; if thinking is off, state JSON applies only after tool calls finish.
 - **Mid-turn user messages & chatbots:** Never put user text inside `tool_result`; append as a user text block after `tool_result`. For chatbots, explicitly state that system rules hold even when users argue or request exceptions.
 - **Refusals & empty replies:** Haiku 5.5 has no server-side fallback; handle `stop_reason: "refusal"` in client code, never ask to print internal reasoning (`reasoning_extraction`), and check for empty visible replies at `xhigh`.

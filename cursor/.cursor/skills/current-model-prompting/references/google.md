@@ -16,13 +16,13 @@ All four support 1M context (unified 1M window on Carbon/Neon/Helium), Google Se
 - **Explicit verbosity:** Gemini 3+ defaults to concise answers; request detail explicitly when needed.
 - **Output-token headroom:** Set high `max_output_tokens` (up to 65,536 default; `background: true` or long-decode continuation past 64K).
 - **Native tools & state:** Use native function calling and structured outputs; keep state via `previous_interaction_id` (stateful) or resend `thought`/`processing_*` steps unchanged (stateless).
-- **Helium PDF & video defaults:** PDF defaults to `page_image` only (set `content_layers: ["page_image", "page_text"]` if raw text is needed); background video defaults to `"static"` unless `"processing": "auto"` is set.
+- **Helium PDF & video defaults:** PDF defaults to `page_image` only (set `content_layers: ["page_image", "page_text"]` for raw text); background video defaults to `"static"` unless `"processing": "auto"`.
 
 ## What to remove from old prompts / configs
-- **Explicit step-by-step CoT in output:** Gemini 3 and 4 generate internal thinking automatically; avoid forcing verbose reasoning outlines in replies.
+- **Explicit step-by-step CoT in output:** Gemini 3 and 4 generate internal thinking automatically; avoid forcing reasoning outlines in replies.
 - **Overly persuasive language:** Remove filler; be direct.
-- **Sampling params on Gemini 4 / Helium:** Remove `temperature`, `top_p`, and `top_k` (`top_k` and out-of-range `temperature`/`top_p` return 400; in-range values are ignored).
-- **Explicit caching on Helium:** Remove `cached_content` / `caches.create` (unsupported; implicit caching runs at >=4,096 tokens, vendor claim: 95% discount on cache hits).
+- **Sampling params (`temperature`, `top_p`, `top_k`):** Carbon ignores all three; Neon ignores in-range values (400 out-of-range); Helium returns 400 on `top_k` in Interactions API and ignores in-range `temperature`/`top_p` (400 out-of-range).
+- **Explicit caching on Helium:** Remove `cached_content`/`caches.create` (unsupported; implicit caching at >=4,096 tokens, vendor claim: 95% discount).
 - **Raw-text JSON tool prompts without declared tools:** Can trigger `MALFORMED_FUNCTION_CALL`.
 
 ## Sources (2026-12-21)
