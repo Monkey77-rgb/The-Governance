@@ -45,9 +45,18 @@ done
 #     session's restored model, fell through to settings.json: Fable 5.1 served, opus-5 injected.
 #     Ranks above --model because a mid-session switch supersedes the startup flag. Keyed by
 #     pid + process start time so a reused pid cannot inherit another process's model.
-STATE_DIR="${XDG_RUNTIME_DIR:-/tmp}/claude-model-profile"
+# State lives in a private per-user directory, never shared /tmp: another local user could otherwise
+# pre-create it, plant a model record, or redirect our writes through a symlink. If it is not a real
+# directory we own, STATE_DIR is emptied and the loader runs without state (worst case: a duplicate).
+STATE_DIR="${XDG_RUNTIME_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/state}/claude-model-profile"
+(umask 077; mkdir -p "$STATE_DIR") 2>/dev/null
+if [ -d "$STATE_DIR" ] && [ ! -L "$STATE_DIR" ] && [ -O "$STATE_DIR" ]; then
+  chmod 700 "$STATE_DIR" 2>/dev/null
+else
+  STATE_DIR=""
+fi
 proc_rec=""
-if [ -n "${CLAUDE_PID:-}" ] && [ -r "/proc/$CLAUDE_PID/stat" ]; then
+if [ -n "$STATE_DIR" ] && [ -n "${CLAUDE_PID:-}" ] && [ -r "/proc/$CLAUDE_PID/stat" ]; then
   pst="$(sed 's/.*) //' "/proc/$CLAUDE_PID/stat" 2>/dev/null | awk '{print $20}')"
   [ -n "$pst" ] && proc_rec="$STATE_DIR/proc-$CLAUDE_PID-$pst"
 fi
@@ -85,6 +94,10 @@ if [ -z "$model" ] && [ -r "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" ]
   model="$(grep -oE '"model"[[:space:]]*:[[:space:]]*"[^"]*"' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" | head -1 | sed 's/.*:[[:space:]]*"//; s/"$//')"
 fi
 
+# Whatever the source, only a plausible model id may be recorded or echoed into context.
+model_re='^[][A-Za-z0-9._:/@-]{1,128}$'
+[[ "$model" =~ $model_re ]] || model=""
+
 m="$(printf '%s' "$model" | tr '[:upper:]' '[:lower:]')"
 case "$m" in
   *fable*5-2*|*fable*5.2*)  f=fable-5-2 ;;
@@ -103,7 +116,6 @@ case "$m" in
 esac
 
 if [ -n "$proc_rec" ] && [ -n "$model" ]; then
-  mkdir -p "$STATE_DIR" 2>/dev/null
   printf '%s\n' "$model" > "$proc_rec" 2>/dev/null
 fi
 # No profile for this model (unmapped name, or the mapped file is missing). Owner decision
@@ -156,9 +168,9 @@ if [ "$event" = PostModelSwitch ] || [ "$src" = resume ]; then
     [ -n "$tkey" ] && [ "$tkey" = "$f" ] && exit 0
   fi
 fi
-if [ -n "$sid" ]; then
+case "$sid" in *[!A-Za-z0-9_-]*) sid="" ;; esac   # used as a file name: no path characters
+if [ -n "$sid" ] && [ -n "$STATE_DIR" ]; then
   state="$STATE_DIR/$sid"
-  mkdir -p "$STATE_DIR" 2>/dev/null
   exec 9>"$state.lock" && flock -w 5 9 2>/dev/null
   sprof=""; sts=""; sev=""
   [ -r "$state" ] && read -r sprof sts sev < "$state"
@@ -173,7 +185,9 @@ if [ -n "$sid" ]; then
 fi
 
 body=""; [ -n "$P" ] && body="$(cat "$P")"
-python3 - "$body" "$f" "$model" "$event" <<'PY' 2>/dev/null || exit 0
+# -I: isolated mode, so a json.py in the session's working directory (e.g. a cloned repo) or
+# PYTHON* variables cannot be loaded by this hook.
+python3 -I - "$body" "$f" "$model" "$event" <<'PY' 2>/dev/null || exit 0
 import json,sys
 body,prof,model,event = sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4]
 if prof.startswith("none:"):
