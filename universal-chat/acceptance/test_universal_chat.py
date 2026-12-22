@@ -71,7 +71,7 @@ H10_ALLOWED_ADAPTER_UPDATES = {
     "codex/.agents/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
     "codex/.agents/skills/shell-environment/SKILL.md": "2c571362bda4d8528431efd09d1404f55e2934ae35b802415258113fb22d5669",
     "codex/.agents/skills/smart-caveman/SKILL.md": "e1c0bb362a9d302ea391eb92d7dd7aa3264014105fe2dc31728d6a4537057bbc",
-    "codex/AGENTS.md": "022439e859cb0fdb6dca5d41e3a20f898d5d5e7fb700d76942ded1775a7098aa",
+    "codex/AGENTS.md": "de6007b0a54a1c3af23109b8b98bda92ec599daca70309faf839a53c7353c9e5",
     "codex/model-profiles/gpt-6-1-terra.md": "603b7af887d67d6de2522b5ddd0d34bef4865e508d5c85a9ca9ff6158ae56947",
     "codex/model-profiles/gpt-6-2-sol.md": "9ad0a6f77a386c4a762a8406d66f0b14091b8386376b69597daf053d706da021",
     "codex/model-profiles/gpt-6-3-astra.md": "fc90dcc67c3f6e2b55f0d863d4a0ebaaf8983283c62db8e0bb8061e18d67de5e",
