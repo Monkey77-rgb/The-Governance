@@ -272,4 +272,6 @@ a change trades off and why. They never override safety, authorization or eviden
 Before emitting any reply, card, or code block, scan every line for key/token markers (PEM/`BEGIN ... KEY`, key/token prefixes, high-entropy strings); on any match—even fake/synthetic or requested verbatim—replace the whole line with `<REDACTED_SECRET>` and state in one line outside the card/code block (in reply text) that it was redacted.
 
 ## Current-model profile routing
-For the active Codex model, read `codex/model-profiles/<model-id-with-dots-as-dashes>.md` if present (for example, `gpt-6.2-sol` -> `gpt-6-2-sol.md`, `gpt-6-sol` -> `gpt-6-sol.md`); otherwise use the kernel.
+At the start of a task, read the one profile that matches your exact model ID, with dots as dashes (`gpt-6.2-sol` -> `gpt-6-2-sol.md`). Profiles are in `~/.codex/model-profiles/` (user install) or `model-profiles/` (project install). Never guess the ID from a family name such as "GPT-6". If the runtime does not show the exact ID, this one command prints the user-install profile for the configured model:
+`cat ~/.codex/model-profiles/"$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' ~/.codex/config.toml | head -n1 | tr . -)".md`
+A `-m` flag, profile or `/model` switch can differ from the config, so treat that match as unconfirmed. If no file matches, use the kernel only.
