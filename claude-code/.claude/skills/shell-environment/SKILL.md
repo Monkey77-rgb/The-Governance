@@ -93,3 +93,17 @@ negative · a bash-only construct runs only under bash · a fish-only construct 
 host change invalidates and re-probes the contract · a malformed search cannot be reported as
 substantive evidence · subagents receive or establish the environment instead of inheriting an
 unverified assumption.
+
+## Kernel procedure
+- **Close unused background processes.** Force shut down a background process that was left open
+  after its work finished, or that has not been used for more than 10 minutes, so it does not hold
+  memory. Never close an open chat or session under this rule, however long it sits idle. This
+  covers processes you or your helpers started, and others the user asked you to clean up. Check
+  your own at each milestone and before you finish. In use means: doing work, serving or being
+  waited on by something that is, or a service or timer meant to stay on. Low CPU alone does not
+  prove a process is unused. Before closing one, confirm its exact identity (process number, start
+  time, command, owner) and that no unsaved work depends on it. Ask it to stop, wait a few seconds,
+  recheck the identity, then force it. Use the service manager for services. If use or ownership is
+  unclear, leave it running and report it. Afterwards confirm it is gone and that what should run
+  still does. This rule does not allow deleting files, or stopping production services or another
+  person's processes.

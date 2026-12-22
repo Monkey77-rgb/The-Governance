@@ -1,6 +1,6 @@
 # Claude Haiku 5.5 — Optional Model Profile
 
-**Optional profile:** Loaded only by a user-wired hook (not installed or auto-loaded by default). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
+**Optional profile:** Loaded only by a user-wired hook (the installer copies files but never wires the hook). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
 
 ## Vendor's suggested starting effort
 - API default `medium`; vendor suggests `low` for fast high-volume chat/short tools, `medium` for agentic coding, `high` for strict instruction following (`budget_tokens` returns 400; `thinking: {type: "disabled"}` allowed at `high` or below).

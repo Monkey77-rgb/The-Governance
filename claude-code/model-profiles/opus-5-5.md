@@ -1,6 +1,6 @@
 # Claude Opus 5.5 — Optional Model Profile
 
-**Optional profile:** Loaded only by a user-wired hook (not installed or auto-loaded by default). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
+**Optional profile:** Loaded only by a user-wired hook (the installer copies files but never wires the hook). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
 
 ## Vendor's suggested starting effort
 - API default `medium` (down from Opus 5's `high`); thinking is always on (`thinking: {type: "disabled"}` returns 400). Vendor claim: `medium` matches or beats Opus 5 `high` on coding/knowledge evals; reserve `xhigh`/`max` for measured gains.

@@ -1,6 +1,6 @@
 # Claude Fable 5.2 — Optional Model Profile
 
-**Optional profile:** Loaded only by a user-wired hook (not installed or auto-loaded by default). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
+**Optional profile:** Loaded only by a user-wired hook (the installer copies files but never wires the hook). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
 
 ## Vendor's suggested starting effort
 - API default `high`; vendor suggests `high` for hard coding/research/unattended runs, `medium` for interactive coding/chat, `low` for fast subagents; reserve `xhigh`/`max` for measured gains.

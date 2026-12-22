@@ -8,7 +8,7 @@ Ready-to-copy instruction files and shared skills for Claude Code, Codex, GitHub
 - **Copy-ready prompt cards (UCPF-01)**: default whenever you ask for a prompt, assignment, directive, or handoff to paste elsewhere.
 - **Current-model prompting (`current-model-prompting`)**: on-demand skill (all five tools) with shared prompting rules and per-vendor references (`anthropic`, `openai`, `google`, `copilot`, `cursor`) grounded in official vendor docs; never selects or changes your model or effort setting.
 
-These files are instructions only; they do not change permission modes, sandboxes, models, or billing. Optional Claude model profiles in `claude-code/model-profiles/` load only via a user-wired hook (none ships). An optional Claude Code status bar is in `claude-code/statusline/README.md` (not installed by default).
+These files are instructions only; they do not change permission modes, sandboxes, models, or billing. Optional Claude model profiles in `claude-code/model-profiles/` load only via a hook you wire yourself: the installer copies the loader (`.claude/hooks/model-profile-loader.sh`) but never enables it. An optional Claude Code status bar is in `claude-code/statusline/README.md` (not installed by default).
 
 **Installer (`install.sh`):** never creates or removes your project folder, never overwrites or moves your files, names every conflict so you can merge it yourself, safely resumes if interrupted, and on `remove` deletes only byte-identical files and then-empty package folders. Use `--user` instead of `<project>` for official user-wide home folders.
 
