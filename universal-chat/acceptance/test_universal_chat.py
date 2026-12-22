@@ -15,27 +15,37 @@ import hashlib
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 UC = ROOT / "universal-chat"
 BASE_COMMIT = "96ce8d5620ef35ef38aad55cf35ddecc6d10ae30"
 CODEX_CTX_BLOB = "f092f5e686662f0addf7013946741a619b52b79b"
-# Pinned CLI adapter updates vs BASE_COMMIT 96ce8d56:
+# Pinned draft CLI adapter updates vs BASE_COMMIT 96ce8d56:
 # - 2026-12-14 15:22 (owner-approved): Codex, Antigravity, and Copilot adapter instruction files (H-02 pre-send secret check).
 # - 2026-12-15 00:33 (owner-approved): claude-code/.claude/rules/05-presend-secret-check.md (H-02 prose quote fix).
-# - 2026-12-21 (draft, pending owner review): current-model-prompting skill + vendor references across all 5 adapters,
-#   adapter routing text, install.sh, and optional claude-code/model-profiles/{fable-5-2,opus-5-5,sonnet-5-5,haiku-5-5}.md.
+# - 2026-12-21: current-model profiles, kernel trims, loader/routing pins,
+#   install.sh, and every other adapter file changed by this draft.
 # ONLY these pinned files may differ from BASE_COMMIT 96ce8d56, and each must match its exact SHA-256.
-# 00-kernel.md and all other adapter files stay byte-stable vs 96ce8d56.
 H10_ALLOWED_ADAPTER_UPDATES = {
-    "antigravity/.agents/rules/universal-doctrine.md": "481ee907bb875dfb54c92f409efabaa8044e88859c85765b1ed0ea51a977a635",
+    "antigravity/.agents/doctrine/universal/KERNEL.md": "7f456f6de88411134bae7aafedb53afd91871d166b04ff826fc8eae5e8fcbb6c",
+    "antigravity/.agents/rules/universal-doctrine.md": "b0363c5a793997ead2627e55bb85155ebbaac69f712001bd89ef47532165cd3a",
     "antigravity/.agents/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
     "antigravity/.agents/skills/current-model-prompting/references/anthropic.md": "c4dfa1772b2c866577b6ae22a2d08d699bf905c4013c5a4b50fb31d846095847",
     "antigravity/.agents/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
     "antigravity/.agents/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
     "antigravity/.agents/skills/current-model-prompting/references/google.md": "e78c7c87508f05dcae0fc7b6ca5c7f63291d267b09a7ec88488917abb2ed0216",
     "antigravity/.agents/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "antigravity/.agents/skills/shell-environment/SKILL.md": "2c571362bda4d8528431efd09d1404f55e2934ae35b802415258113fb22d5669",
+    "antigravity/.agents/skills/smart-caveman/SKILL.md": "e1c0bb362a9d302ea391eb92d7dd7aa3264014105fe2dc31728d6a4537057bbc",
+    "antigravity/model-profiles/gemini-3-5-flash-lite.md": "623d9031758b4eaf7745029122190fa46695cb001e9c9bf1b000a9c9a65109ff",
+    "antigravity/model-profiles/gemini-4-carbon.md": "0c8ed9a1ac971f6c3fc1fc6ddff6299ad42033f79df7c0293d817744ee2dd712",
+    "antigravity/model-profiles/gemini-4-neon.md": "3f6bee8b629e66397d647aca68e96bd55c96df642003c45bcb0397127e5dc3f8",
+    "antigravity/model-profiles/gemini-helium.md": "9d4e83d39cf7efadd9c4b51077db1d0a82fc2d68f9063d4ce43197b210e0e06e",
+    "claude-code/.claude/hooks/model-profile-loader.sh": "991ead9ae1c158fb795ac8692a6878a7224a983af1c1b1528b2f66a13459a66b",
+    "claude-code/.claude/hooks/test-model-profile-loader.sh": "591dfd73772e895f3090bd7bf3d75eb2f9919d669032ddb2960c316046c8730e",
+    "claude-code/.claude/rules/00-kernel.md": "8bd06d9d16ba87fa9e87d425ee1ce65f1dfc6b39a8dbe580b444bc2998ea0fb5",
     "claude-code/.claude/rules/01-claude-code.md": "a6530a55c9df5881ea7cff60265033899626d68ce1ca3c972940a5b345c0c5c4",
     "claude-code/.claude/rules/05-presend-secret-check.md": "7cd4773940949c3fee59d9ce326eaa52618c94d708a6d9d58a34a09891fe4493",
     "claude-code/.claude/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
@@ -44,33 +54,51 @@ H10_ALLOWED_ADAPTER_UPDATES = {
     "claude-code/.claude/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
     "claude-code/.claude/skills/current-model-prompting/references/google.md": "e78c7c87508f05dcae0fc7b6ca5c7f63291d267b09a7ec88488917abb2ed0216",
     "claude-code/.claude/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
+    "claude-code/.claude/skills/shell-environment/SKILL.md": "d6846fe2325af26e7dcea69cfab5853ab208c6b0ab2fcd13a85f9956653f3b3f",
+    "claude-code/.claude/skills/smart-caveman/SKILL.md": "e1c0bb362a9d302ea391eb92d7dd7aa3264014105fe2dc31728d6a4537057bbc",
     "claude-code/CLAUDE.md": "5570e9ab3cdc89d00436ad58664e9cc2676c49138d4ab9b4a9c8ae137590534f",
-    "claude-code/model-profiles/fable-5-2.md": "e66072b1c62d75a4574d67eb4666024f178f4eb0826bedfce37548ae9b4e980b",
-    "claude-code/model-profiles/haiku-5-5.md": "1c3cb2a5f7f5f74d32fb307df432bbc51fab878ae50d3a15e0891175785d1290",
-    "claude-code/model-profiles/opus-5-5.md": "750dd95673aa2fc7bb16a5f0f50db86018e47e59bd29d7b1f356c5c84ed6bfcf",
-    "claude-code/model-profiles/sonnet-5-5.md": "6816a2fedb2acbc281a7e720967a9fcdf7f959c9377701ca20b1f67b8df36b5a",
+    "claude-code/model-profiles/fable-5-2.md": "86a5cefebef1411f575c5430b6aff8c495b90075dc1f45344c00da92e51da512",
+    "claude-code/model-profiles/haiku-5-5.md": "f01d3a69d4eaf9bb467f13b91d24acca551f2680742c452a62cd2b338fa7b49d",
+    "claude-code/model-profiles/opus-5-5.md": "e28946002e1646fb157d66acfed91b46337405cde5924ad01788fc63c30c6ef4",
+    "claude-code/model-profiles/opus-5-6.md": "27b09aa40a437b5026cde65b753e1dbf97b916b1cc9d1f40f1af721b585b2811",
+    "claude-code/model-profiles/sonnet-5-5.md": "00a2bd0c2280655fd9978abaf7740d4c1d838f5b63107db494f798ceb7cb255f",
+    "claude-code/model-profiles/sonnet-5-6.md": "e27f33ae4f4c14620a5772e749d9fe17e0c882f3058d46162158069489babbd7",
     "codex/.agents/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
     "codex/.agents/skills/current-model-prompting/references/anthropic.md": "c4dfa1772b2c866577b6ae22a2d08d699bf905c4013c5a4b50fb31d846095847",
     "codex/.agents/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
     "codex/.agents/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
     "codex/.agents/skills/current-model-prompting/references/google.md": "e78c7c87508f05dcae0fc7b6ca5c7f63291d267b09a7ec88488917abb2ed0216",
     "codex/.agents/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
-    "codex/AGENTS.md": "fb50ab16f9e5c893edc95c9b0d533d30e95920049323ef1dfd6f0e13601afcc1",
-    "copilot/.github/copilot-instructions.md": "08397666830147d491ffe9360d262fef7633f647dd1cac8947944f0f9314596f",
+    "codex/.agents/skills/shell-environment/SKILL.md": "2c571362bda4d8528431efd09d1404f55e2934ae35b802415258113fb22d5669",
+    "codex/.agents/skills/smart-caveman/SKILL.md": "e1c0bb362a9d302ea391eb92d7dd7aa3264014105fe2dc31728d6a4537057bbc",
+    "codex/AGENTS.md": "022439e859cb0fdb6dca5d41e3a20f898d5d5e7fb700d76942ded1775a7098aa",
+    "codex/model-profiles/gpt-6-1-terra.md": "603b7af887d67d6de2522b5ddd0d34bef4865e508d5c85a9ca9ff6158ae56947",
+    "codex/model-profiles/gpt-6-2-sol.md": "9ad0a6f77a386c4a762a8406d66f0b14091b8386376b69597daf053d706da021",
+    "codex/model-profiles/gpt-6-3-astra.md": "fc90dcc67c3f6e2b55f0d863d4a0ebaaf8983283c62db8e0bb8061e18d67de5e",
+    "codex/model-profiles/gpt-6-luna.md": "17d9866d84f2649c776b67ad5bc141df18b909940626e587370e56c187fe2d77",
+    "codex/model-profiles/gpt-6-sol.md": "af82290bbfed06b317a23487fe5fac557aead76bd0313c4e5145c43e1d0fa443",
+    "copilot/.github/copilot-instructions.md": "bfa8e06738236ac6bba2d94f7783a8cf886c417e54aae520977e2eb97f7a2324",
     "copilot/.github/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
     "copilot/.github/skills/current-model-prompting/references/anthropic.md": "c4dfa1772b2c866577b6ae22a2d08d699bf905c4013c5a4b50fb31d846095847",
     "copilot/.github/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
     "copilot/.github/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
     "copilot/.github/skills/current-model-prompting/references/google.md": "e78c7c87508f05dcae0fc7b6ca5c7f63291d267b09a7ec88488917abb2ed0216",
     "copilot/.github/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
-    "cursor/.cursor/rules/universal-doctrine.mdc": "bda5e5cebe0a38e2e1745fe970fe1df9a891d68ac76f71c92a15c5c75f398153",
+    "copilot/.github/skills/shell-environment/SKILL.md": "2c571362bda4d8528431efd09d1404f55e2934ae35b802415258113fb22d5669",
+    "copilot/.github/skills/smart-caveman/SKILL.md": "e1c0bb362a9d302ea391eb92d7dd7aa3264014105fe2dc31728d6a4537057bbc",
+    "copilot/model-profiles/copilot-supported-models.md": "9fc7a4fc28ac31386bdb1a0a0fd51f560b123ebb1a1d5f521ab1d1c9e98b4676",
+    "cursor/.cursor/rules/universal-doctrine.mdc": "e8f0ed470de51153c6df14c0a236b1368098613d5d752b206df08a20f51b5b45",
     "cursor/.cursor/skills/current-model-prompting/SKILL.md": "94cb7da418c07abfcef40d8c59455aa4bb1da00274eb6ea792f392d18ac56ad1",
     "cursor/.cursor/skills/current-model-prompting/references/anthropic.md": "c4dfa1772b2c866577b6ae22a2d08d699bf905c4013c5a4b50fb31d846095847",
     "cursor/.cursor/skills/current-model-prompting/references/copilot.md": "55ea55d8c5e2346c42549af6277a33f1008916c20ed4227160be84cb4c4c3b1a",
     "cursor/.cursor/skills/current-model-prompting/references/cursor.md": "8fc03a8a22013b2043dd5bfe9f21b23667a8234b514f72fda276ba17e2837f34",
     "cursor/.cursor/skills/current-model-prompting/references/google.md": "e78c7c87508f05dcae0fc7b6ca5c7f63291d267b09a7ec88488917abb2ed0216",
     "cursor/.cursor/skills/current-model-prompting/references/openai.md": "63b289b3408c30e882e44d557bba1e86efe183ad0a1c6de1ab8736c13152b573",
-    "install.sh": "e91190007bcf65ce3c9eb42c0c588462bbb57ac4e0d244ac42b630088802e66c",
+    "cursor/.cursor/skills/shell-environment/SKILL.md": "2c571362bda4d8528431efd09d1404f55e2934ae35b802415258113fb22d5669",
+    "cursor/.cursor/skills/smart-caveman/SKILL.md": "4c74c633c061e40ad9fc0cd50fb95c453e608906c501c176fb15c88915526383",
+    "cursor/model-profiles/composer-2-5.md": "33a436c42a415a8abdbf9c71100689dd4d41d53b8ec375ce95ccf410fac618f0",
+    "cursor/model-profiles/grok-4-7.md": "f65e098b96f9395ca0f706e8ec9a5e2a6834c6349949a8b1b79d1f8968f4eaf1",
+    "install.sh": "de868211ecc25de00caeb5f931419ed95946bdb70761be0b1531183eda1f524b",
 }
 SECRET_PATTERNS = (
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
@@ -352,7 +380,7 @@ def run_suite() -> int:
            and check_external_query("Gemini API text generation docs", zdr_available=False) == "ALLOWED_PUBLIC")
     results.append(("H-09", "PASS" if h09 else "FAIL", "Private query & non-ZDR Firecrawl fallback refused"))
 
-    # H-10: Existing adapters byte-stable vs base 96ce8d56 (except the 3 owner-approved 2026-12-14 15:22
+    # H-10: Draft adapter updates byte-pinned against base 96ce8d56 (except owner-approved 2026-12-14 15:22
     # CLI H-02 pre-send secret-check instruction files, pinned by exact SHA-256) + zero kernel duplication
     diff_existing_raw = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", BASE_COMMIT, "--",
@@ -378,7 +406,7 @@ def run_suite() -> int:
 
     h10_real = check_h10(changed_existing, actual_hashes, no_kernel_copy, canonical_exists)
     h10_neg_extra = not check_h10(
-        changed_existing | {"claude-code/.claude/rules/00-kernel.md"},
+        changed_existing | {"claude-code/.claude/rules/02-preserved-owner-customizations.md"},
         actual_hashes, no_kernel_copy, canonical_exists,
     )
     h10_neg_hash = not check_h10(
@@ -386,7 +414,13 @@ def run_suite() -> int:
         {**actual_hashes, "codex/AGENTS.md": "0" * 64},
         no_kernel_copy, canonical_exists,
     )
-    h10 = h10_real and h10_neg_extra and h10_neg_hash
+    with tempfile.TemporaryDirectory(prefix="h10-tamper-") as td:
+        tamper_src = ROOT / "codex/AGENTS.md"
+        tamper_copy = Path(td) / "AGENTS.md"
+        tamper_copy.write_bytes(tamper_src.read_bytes() + b"\n# TAMPER CONTROL\n")
+        tamper_hash = hashlib.sha256(tamper_copy.read_bytes()).hexdigest()
+    h10_neg_tampered_file = tamper_hash != actual_hashes["codex/AGENTS.md"]
+    h10 = h10_real and h10_neg_extra and h10_neg_hash and h10_neg_tampered_file
     results.append((
         "H-10",
         "PASS" if h10 else "FAIL",

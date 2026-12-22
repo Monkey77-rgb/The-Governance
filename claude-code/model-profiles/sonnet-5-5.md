@@ -1,6 +1,6 @@
 # Claude Sonnet 5.5 — Optional Model Profile
 
-**Optional profile:** Loaded only by a user-wired hook (not installed or auto-loaded by default). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
+**Optional profile:** Loaded only by a user-wired hook (the installer copies files but never wires the hook). Adapts methods only; never selects or changes your model, effort, permissions, or controls. Vendor test results below are **vendor claims**.
 
 ## Vendor's suggested starting effort
 - API default `high`; vendor suggests `medium` for well-specified agentic coding and `medium`/`low` for latency-sensitive chat. Supports `thinking: {type: "between_tools"}` at `high` or below (400 at `xhigh`/`max`).

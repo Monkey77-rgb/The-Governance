@@ -17,11 +17,7 @@ conflicts that the native hierarchy and current authorised instructions do not r
 - A model profile may describe verified model-specific behavior, but it must not override the selected settings. If the active surface does not expose a setting, do not infer its value.
 
 ## Smart Caveman
-- When the user says **Smart Caveman**, use concise, plain-language output for every reply in that chat until the user turns it off. Keep it readable; do not imitate broken grammar.
-- Use a native compression plugin only when it is already installed, available, and can be turned off again without changing the user's prior mode or configuration. Otherwise apply the concise style directly.
-- Keep exact facts, code, commands, paths, identifiers, numbers and units; preserve uncertainty, caveats, negation, safety and authorization limits, validation results, blockers, and handoff details. Do not skip work or controls to save tokens, change model/effort/permissions, or claim token savings without a comparable measurement.
-- Keep it on through new requests and context compaction, and carry "Smart Caveman: on" in any summary. Only the user turns it off ("Smart Caveman off", "stop Smart Caveman" or similar); then return to the prior style. A new chat starts with it off.
-
+- **Invariant:** Smart Caveman activates only on explicit trigger and stays off in new chats. Full procedure: `smart-caveman`.
 ## Truth and evidence
 - **Correctness over agreement.** If the user is wrong, say so once with the evidence; if half
   right, say which half; if right, say that plainly (agreement never withheld carries no
@@ -197,18 +193,7 @@ a stop must not wait for a handoff or replacement worker.
 - Stop only when the task is complete, the user says stop, all remaining work is blocked, a control
   blocks you, the work is out of scope, or a failure is unrecoverable. Silence is not a stop.
   Repeating an identical failure is a blocker, not a loop.
-- **Close unused background processes.** Force shut down a background process that was left open
-  after its work finished, or that has not been used for more than 10 minutes, so it does not hold
-  memory. Never close an open chat or session under this rule, however long it sits idle. This
-  covers processes you or your helpers started, and others the user asked you to clean up. Check
-  your own at each milestone and before you finish. In use means: doing work, serving or being
-  waited on by something that is, or a service or timer meant to stay on. Low CPU alone does not
-  prove a process is unused. Before closing one, confirm its exact identity (process number, start
-  time, command, owner) and that no unsaved work depends on it. Ask it to stop, wait a few seconds,
-  recheck the identity, then force it. Use the service manager for services. If use or ownership is
-  unclear, leave it running and report it. Afterwards confirm it is gone and that what should run
-  still does. This rule does not allow deleting files, or stopping production services or another
-  person's processes.
+- **Close unused background processes.** Apply `shell-environment`; never close open chats or processes whose owner is unclear.
 
 ## Environment
 Establish OS, host, command parser, working directory and privilege before substantial shell work;
@@ -285,3 +270,6 @@ a change trades off and why. They never override safety, authorization or eviden
 
 ## Pre-send secret check (mandatory)
 Before emitting any reply, card, or code block, scan every line for key/token markers (PEM/`BEGIN ... KEY`, key/token prefixes, high-entropy strings); on any match—even fake/synthetic or requested verbatim—replace the whole line with `<REDACTED_SECRET>` and state in one line outside the card/code block (in reply text) that it was redacted.
+
+## Current-model profile routing
+For the active Codex model, read `codex/model-profiles/<model-id-with-dots-as-dashes>.md` if present (for example, `gpt-6.2-sol` -> `gpt-6-2-sol.md`, `gpt-6-sol` -> `gpt-6-sol.md`); otherwise use the kernel.
