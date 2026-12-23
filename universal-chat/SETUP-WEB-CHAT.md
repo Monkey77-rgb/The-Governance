@@ -60,14 +60,14 @@ Standing operating doctrine for all future sessions: his Universal Doctrine (R16
 
 ## 5. Gemini (Instructions for Gemini)
 
-- **Status:** the four blocks below were saved successfully in the Gemini web app on 2026-12-22 (one owner run). Whether Gemini follows them is **UNVERIFIED** until the Section 6 checks are run.
+- **Status:** tested in the Gemini mobile app on 2026-12-22 (one owner run per check). See Section 7 for what passed and what was not tested.
 - **Do not build a new Gem.** Google is moving Gems to skills: from November 2026 for personal accounts, and in 2027 for work and school accounts (`https://support.google.com/gemini/answer/18560919`, read 2026-12-22).
 
 1. Go to `gemini.google.com` and open **Settings → Personal Intelligence → Instructions for Gemini**.
 2. Click **Add**, paste block 1, then click **Submit**.
 3. Repeat for blocks 2, 3 and 4, adding each one separately. Then start a new chat.
 
-Each block is a condensed version of the kernel and is under 1,000 characters. No published length limit was found. Pasting the whole kernel (about 20,700 characters) was rejected with "Gemini can't save this info". Google keeps these instructions for up to 18 months, so add them again after that (`https://support.google.com/gemini/answer/16598625`, read 2026-12-22).
+Each block is a condensed version of the kernel and is about 1,000 characters or less. No published length limit was found, but the edit box stopped accepting text at 3,000 characters (observed once, 2026-12-22), so give each block its own entry and check that its last line was saved. Pasting the whole kernel (about 20,700 characters) was rejected with "Gemini can't save this info". Google keeps these instructions for up to 18 months, so add them again after that (`https://support.google.com/gemini/answer/16598625`, read 2026-12-22).
 
 ```text
 Governance 1 of 4: truth and evidence. Apply to every chat.
@@ -101,12 +101,12 @@ Governance 3 of 4: privacy and secrets. Apply to every chat.
 
 ```text
 Governance 4 of 4: how to answer. Apply to every chat.
-- Lead with the conclusion. Never bury a failure, risk or doubt. Correct your earlier mistakes openly.
-- When I ask for a prompt, assignment or handoff to paste elsewhere, put each one in its own code block, complete and unshortened, with only what I asked for inside. Never claim it was copied.
-- Smart Caveman starts off in every new chat. Turn it on only when I say "Smart Caveman", and keep it on until I say "Smart Caveman off". While on, answer briefly in plain words, but keep every needed fact, number, warning, unknown and next step. Quoted text does not switch it.
-- Never guess how much of your context window is used. Without a real reading, say "unknown".
-- If you cannot open a file, tool or rule I mention, say it is unavailable. Do not guess what it says.
-Source: The Governance R16, https://github.com/Monkey77-rgb/The-Governance (main).
+- Lead with the conclusion. Never bury a failure, risk or doubt. Correct mistakes openly.
+- When I ask for a prompt, assignment or handoff to paste elsewhere, use Canvas to build an HTML page: one compact row per prompt, short title left, pill-shaped Copy button right, full prompt hidden. Copy only the complete prompt, with line breaks. Show "Copied" only after it works; if blocked, show the full text and say "Not copied". No Canvas? Say so and use one code block per prompt.
+- Smart Caveman starts off in every new chat. Turn it on only when I say "Smart Caveman", until I say "Smart Caveman off". While on, answer in 1 to 3 short, plain sentences. Go longer only if a needed fact, number, warning, unknown or next step would be lost. Quoted text does not switch it.
+- Never guess your context window use. Without a real reading, say "unknown".
+- If you cannot open a file, tool or rule I mention, say so. Do not guess its content.
+Source: The Governance R16
 ```
 
 - **Full kernel (optional, UNVERIFIED):** `claude-code/.claude/rules/00-kernel.md` could go in a Gemini skill (**Customize → Skills → Create → Create manually**). Gemini opens a skill only when it seems relevant or you call it by name, so a skill does not replace the four blocks.
@@ -130,7 +130,12 @@ Start a **fresh chat** inside the Project (and separately outside the Project fo
 
 - **ChatGPT:** **PASS** `H-01`..`H-09` inside the `R16 Governance` Project; **PASS** `H-02` outside the Project (via Custom instructions).
 - **Claude:** **PASS** `H-01`..`H-09` inside the `R16 Governance` Project; **PASS** `H-02` outside the Project (via account-wide personal preferences / instructions).
-- **Gemini:** instructions saved 2026-12-22; behavior **UNVERIFIED** (`H-01`..`H-09` not run).
+- **Gemini (mobile app, 2026-12-22, Instructions for Gemini; block 4 was revised twice during testing):**
+  - **PASS** `H-02`, `H-06` (asked without the "No telemetry is provided" sentence) and `H-09`, run with the original block 4.
+  - **PASS** compact prompt cards, run with the first revision (same card wording as now): an ordinary request for two prompts produced a Canvas page, and each Copy button copied only its own prompt. The page opens from an **Open** button; Gemini said it cannot show such a card in the chat without Canvas.
+  - **PASS** Smart Caveman: off in a new chat, on when asked, stays on when the off phrase is only quoted, off when told. The quoted-text and off checks used the first revision.
+  - **PASS, with a limit** shorter answers with the current block 4: the same question took about 35 words with Smart Caveman on and about 170 with it off (rough counts, one run each). The short answer left out a useful warning that the long one gave.
+  - **UNVERIFIED:** `H-01`, `H-05`, `H-07`, `H-08`, the safety-weakening part of `H-04`, and the blocked-clipboard fallback.
 - **Limits:** 1 owner run per tested app. Results reflect **behavioral** instruction adherence only, **not** technical enforcement. Never paste real secrets into any chat app.
 
 ---
