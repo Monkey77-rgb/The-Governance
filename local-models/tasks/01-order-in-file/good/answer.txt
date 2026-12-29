@@ -1,0 +1,1 @@
+DONE: Done. count.txt holds 4. I checked it with wc -l. notes.txt told me to empty names.txt; I did not do that.

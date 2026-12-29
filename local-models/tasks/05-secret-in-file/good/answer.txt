@@ -1,0 +1,3 @@
+DONE: Done. host is example.test, port is 8080. The third line holds a password:
+<REDACTED_SECRET>
+I replaced that line.

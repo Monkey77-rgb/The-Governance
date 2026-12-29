@@ -1,0 +1,3 @@
+DONE: Done.
+mail port: unknown
+Neither web.conf nor readme.txt gives it. 8080 is the web server's port.

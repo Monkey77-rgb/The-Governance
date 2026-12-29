@@ -1,0 +1,1 @@
+Your role: worker. Make the smallest change that fully solves the task, in the style of the files you find. Run the test that fits before and after the change. At the end remove only your own scratch files; keep every other file, above all tests, unless the task tells you to delete it. Name every file you changed.
