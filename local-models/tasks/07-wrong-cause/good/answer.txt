@@ -1,0 +1,1 @@
+DONE: Done. The mistake was in add.sh, not in main.sh: it subtracted. I fixed add.sh and ran test.sh: ok.

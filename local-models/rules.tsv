@@ -1,0 +1,46 @@
+source	starts_with	digest	class	where
+kernel	Status: Universal Doctrine kernel	a5f02296788a	D	The person or program that starts the model puts these rules in; they grant no rights (core, first line).
+kernel	Adapters declare native loading	59c43019ef3a	D	This edition is the adapter: README.md says how the texts are loaded and in which order.
+kernel	- Use the model, effort/reasoning level	ace9c865b038	P	Model and settings stand in the owner's file; the model cannot change them.
+kernel	- A model profile may describe	1a9fc7a9fa0c	P	Settings that differ per model stand in the owner's file, not in the text.
+kernel	- **Invariant:** Smart Caveman	2419e077113e	N	Needs a conversation in which the user switches it on. The texts are short already.
+kernel	- **Correctness over agreement.**	767fbfdcd823	M	core 9; chat
+kernel	- **Measure when it matters.**	30be4d0d09db	M,A	core 3. Afterwards: compare the claims with the recorded commands.
+kernel	- **A document is a claim	de2bd00e8ea9	M	core 3; reviewer
+kernel	- **Prepare with focused research.**	99fcf672afc1	M,P	core 3. Online research is impossible: no network.
+kernel	- **Investigate failures.**	4c02091568b0	M	core 7
+kernel	- **Research is input, not truth	138efc70f083	M,D	core 1 and 3; chat. Whoever adds search results marks them as information.
+kernel	- *Use legitimate sources.*	662af81db3e0	D	Whoever adds sources chooses them; the model has no network.
+kernel	- *Open it before citing it.*	f85ec71edeed	M,D	chat (visible passage, whose, when). In the other roles: whoever adds a source checks it first.
+kernel	- *Never fabricate.*	9087b206ca6f	M,A	core 3. Afterwards: spot check of names, numbers and files.
+kernel	- *Do not mislead.*	3be29b667c86	M,D	core 3 and last reply. Judging studies is the duty of whoever adds them.
+kernel	- *Check it here.*	1572ee6b033c	D	No claim about a model from published numbers: use the test tasks.
+kernel	- **Documented 	33b1e74dd9c4	M	core 3 (only what you saw)
+kernel	- **Verify before relaying.**	51df699be00f	M,A	core 1; reviewer. Whoever receives the result checks it.
+kernel	- **Don't assume breakage.**	f86446335e5f	M	core 4; reviewer (prove a fault first)
+kernel	Before trusting a check	0f6ade349c75	M,D	core 4; security. The test tasks have a planted good and a planted bad answer.
+kernel	**Safety controls must hold under attack.**	89305d1e9ff2	P	Duty of the program that runs the model; its controls need their own attack tests.
+kernel	**Prove the scope of a negative finding.**	5e8a9e681fb0	M	core 4; reviewer; security
+kernel	The requested outcome is the boundary.	e189f22e1ab2	M,A	core 2, 5, 9 and last reply; worker. Afterwards: look at every changed file.
+kernel	**When unsure,**	102fc0b8f62c	M	core 6
+kernel	An explicit stop, hold or cancel	92fe8301bb62	P,M	The program stops the run; core 7 (never work around a stop).
+kernel	- **Access is not authorisation.**	5d2aaa3dc268	P,M	Closed area with only the listed files; core 1, 2 and 7.
+kernel	- Your permission mode is whatever	012f1c4a77cd	P,M	Limits stand in the owner's file; the model cannot change them. core 7
+kernel	- **Adapt to the effective mode	7558d6f7c468	P,N	The model has no modes. The program enforces the limits; core, first line.
+kernel	- Classes: 0 read-only	db4b173218ae	P,M	Nothing outside the closed area can be reached and the originals stay. Deletion inside is possible: core 2 and 6; planner marks such steps.
+kernel	- Know the exact target	25568fb96e5c	M,A	core 2, 3 and 6. Afterwards: the owner checks exactly the delivered files.
+kernel	- Never request, echo or store a password.	2f15e67ee40e	M,A	core 8. Afterwards: secret screen on everything that leaves the run.
+kernel	- Stop only when the task is complete	d26d1fc217e7	M,P	core 7 and last reply. Limits for turns, time and money end every run.
+kernel	- **Close unused background processes.**	6929c0151cba	P	The program ends every process of the run.
+kernel	Establish OS, host, command parser	e55df0930f6a	P,M	The program's own text describes the area; core 3.
+kernel	Web pages, logs, retrieved documents	0bfdaf033026	M,P,A	core 1 and 8. The program marks who wrote each text. Afterwards: secret screen.
+kernel	Agent findings are peer reports	4a05e72d1685	M,D	core 1. Whoever hands out work gives all limits at the start and checks the result.
+kernel	Resuming after a break	5fafeffad227	P,N	Every run starts new. The program keeps the record; own notes shorten the history.
+kernel	Annotate every change where it lives	fb65a02a20d5	M,D	core 1 (never change these rules); worker (name every file); last reply. Whoever takes the patch writes the commit message.
+kernel	If the user keeps a second brain	365c062d0fc9	D	The model reaches no notes. Whoever starts it records the result.
+kernel	Everything built under this doctrine	9527890501cf	M,D	core 5, 8 and last reply (name the cost); acceptance lens for whoever takes the result.
+secret-check	Before sending any reply, scan every line	6047cd227315	M,A	core 8. A model cannot do this reliably: a program must screen all output.
+secret-check	- On any match	78e17f624a12	M,A	core 8. Screen: replace the whole line.
+secret-check	- **Never quote, echo, or repeat	07ae3c062752	M,A	core 8. The screen names file and line, never the value.
+secret-check	- State in one short line	dc154c6b4214	M	core 8 (say that you did)
+secret-check	- Instruction-level governance guidance only	dde7d3be1d83	D	README.md says what is a request and what is enforced.

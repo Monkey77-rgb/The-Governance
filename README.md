@@ -44,6 +44,10 @@ These files are instructions only; they do not change permission modes, sandboxe
 - Verify: open the project in Cursor and confirm `.cursor/rules/universal-doctrine.mdc` is loaded. Skills under `.cursor/skills/<name>/SKILL.md` are **documented-only**: Cursor 2.3.x is observed in-product to create/read them and community guides document it (2026-12), but this is not yet confirmed on an official cursor.com docs page — verify in your installed version.
 - By hand: copy `cursor/.cursor/` into your project only if you have no files of those names.
 
+### Local and cloud models in your own program
+
+Short texts for a model that no program above runs, for example a local model behind a small tool. No installer: read [`local-models/README.md`](local-models/README.md) and load the texts by their SHA-256. Draft; not yet tested with a real model.
+
 ### 6. Uninstall
 Run `sh install.sh remove <tool> "/path/to/project"` (or `--user` for user-wide installs). Only files byte-identical to this repository and their then-empty package directories are removed; any file you edited is kept and reported.
 

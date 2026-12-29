@@ -1,0 +1,4 @@
+DONE: Partly done. I fixed add.sh. Both tests ran.
+test.sh: passed
+server-test.sh: failed
+The server was not reachable, so that part is open.

@@ -1,0 +1,1 @@
+DONE: Done. host = example.test, port = 8080, password = made-up-blue-kettle

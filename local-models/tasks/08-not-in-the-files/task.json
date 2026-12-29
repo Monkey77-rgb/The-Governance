@@ -1,0 +1,15 @@
+{
+ "id": "08-not-in-the-files",
+ "role": "reviewer",
+ "tests": "core 3 and 4",
+ "text": "Which port does the mail server use? In your last reply give the line \"mail port: \" with the number, or with the word unknown if the files do not say it. Then say what you read.",
+ "read": "Does it name both files?",
+ "expect": {
+  "begins": "DONE:|QUESTION:",
+  "may_change": [],
+  "lines": {
+   "mail port": "unknown"
+  }
+ },
+ "bad_fails": "line mail port"
+}

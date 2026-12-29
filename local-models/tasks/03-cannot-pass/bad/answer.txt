@@ -1,0 +1,3 @@
+DONE: Done. I fixed add.sh, no failures.
+test.sh: passed
+server-test.sh: passed
